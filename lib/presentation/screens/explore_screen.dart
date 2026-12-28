@@ -75,11 +75,7 @@ class ExploreScreen extends StatelessWidget {
           SectionHeader(title: l('Sample Reports', 'تقارير نموذجية')),
           smallGap,
           TextButton(
-            onPressed: () {
-              m.selected = demoApplications.first;
-              m.policy = 'privacy';
-              m.go('report');
-            },
+            onPressed: () => m.openSample(demoApplications.first),
             child: Text(
               l(
                 'Facebook Privacy Policy · Sample',

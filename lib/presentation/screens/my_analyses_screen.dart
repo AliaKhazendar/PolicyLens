@@ -63,7 +63,7 @@ class MyAnalysesScreen extends StatelessWidget {
           ReportCard(
             name: key.split(':').first,
             kind: policyLabel(context, key.split(':').last),
-            date: l('Saved', 'محفوظ'),
+            date: l('Saved demo', 'نموذج محفوظ'),
             onTap: () => m.openSaved(key),
           ),
           smallGap,

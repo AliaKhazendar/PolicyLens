@@ -8,6 +8,10 @@ class SourceVerificationScreen extends StatelessWidget {
     String l(String en, String ar) => context.l(en, ar);
     return LensPage(
       children: [
+        if (m.report.isDemo) ...[
+          SourceStatusBadge(label: demoNotice(context)),
+          gap,
+        ],
         ScreenHeader(
           title: l('Source Verification', 'التحقق من المصدر'),
           subtitle: l(
@@ -25,7 +29,7 @@ class SourceVerificationScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               smallGap,
-              Text(policyLabel(context, m.policy)),
+              Text(policyLabel(context, m.report.policy.name)),
               gap,
               SourceStatusBadge(
                 label: l(

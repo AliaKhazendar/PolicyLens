@@ -1,4 +1,3 @@
-import '../view_models/report_examples.dart';
 import 'screen_support.dart';
 
 class AnalysisReportScreen extends StatelessWidget {
@@ -7,9 +6,13 @@ class AnalysisReportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = LensScope.of(context);
     String l(String en, String ar) => context.l(en, ar);
-    final example = reportExamples[m.selected.name]!;
+    final report = m.report;
     return LensPage(
       children: [
+        if (report.isDemo) ...[
+          SourceStatusBadge(label: demoNotice(context)),
+          gap,
+        ],
         if (m.page == 'saved') ...[
           LensPanel(
             color: LensColors.pale,
@@ -24,8 +27,8 @@ class AnalysisReportScreen extends StatelessWidget {
         ],
         ReportHeader(
           appName: m.selected.title(m.arabic),
-          iconName: m.selected.name,
-          policy: policyLabel(context, m.policy),
+          iconName: report.application,
+          policy: policyLabel(context, report.policy.name),
           actionLabel: m.page == 'saved'
               ? l('Remove save', 'إزالة الحفظ')
               : m.isSaved
@@ -35,52 +38,14 @@ class AnalysisReportScreen extends StatelessWidget {
         ),
         largeGap,
         QuickSummaryCard(
-          lines: [
-            l(example.$1, example.$2),
-            if (m.policy == 'privacy')
-              l(
-                'Activity may influence personalized content and ads.',
-                'قد يؤثر النشاط على المحتوى والإعلانات المخصصة.',
-              )
-            else
-              l(
-                'The example terms describe account use and service limitations.',
-                'تصف الشروط النموذجية استخدام الحساب وحدود الخدمة.',
-              ),
-            l(
-              'Some records may be retained after deletion.',
-              'قد يتم الاحتفاظ ببعض السجلات بعد الحذف.',
-            ),
-          ],
+          lines: [for (final line in report.summary) line.resolve(m.arabic)],
         ),
         largeGap,
-        for (final section in [
-          (
-            l('Data Collection', 'جمع البيانات'),
-            l(
-              'Account details, device information and activity are examples in this preview.',
-              'تفاصيل الحساب ومعلومات الجهاز والنشاط أمثلة في هذه المعاينة.',
-            ),
-          ),
-          (
-            l('Data Usage', 'استخدام البيانات'),
-            l(
-              'The example describes using activity to personalize features.',
-              'يصف المثال استخدام النشاط لتخصيص الميزات.',
-            ),
-          ),
-          (
-            l('Data Sharing', 'مشاركة البيانات'),
-            l(
-              'Review the sample discussion of service providers and partners.',
-              'راجع المثال المتعلق بمقدمي الخدمات والشركاء.',
-            ),
-          ),
-        ])
+        for (final section in report.sections)
           ExpandableSection(
-            title: section.$1,
+            title: section.title.resolve(m.arabic),
             icon: Icons.description_outlined,
-            child: Text(section.$2),
+            child: Text(section.body.resolve(m.arabic)),
           ),
         largeGap,
         SectionHeader(
@@ -94,16 +59,17 @@ class AnalysisReportScreen extends StatelessWidget {
           ),
         ),
         gap,
-        for (var i = 0; i < 3; i++) ...[
+        for (final (i, concern) in report.concerns.indexed) ...[
           PrivacyConcernCard(
-            title: concernTitle(context, i),
-            level: [1, 2, 0][i],
+            title: concern.title.resolve(m.arabic),
+            level: concern.priority,
             onTap: () => m.openConcern(i),
           ),
           smallGap,
         ],
         gap,
         HelpMeDecideCard(
+          message: report.guidance.message.resolve(m.arabic),
           onReview: () => m.openConcern(0),
           onContinue: m.back,
           onExit: () => m.selectTab(1),

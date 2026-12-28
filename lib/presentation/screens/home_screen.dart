@@ -63,11 +63,7 @@ class HomeScreen extends StatelessWidget {
             name: app.title(m.arabic),
             kind: policyLabel(context, 'privacy'),
             date: l('Sample', 'نموذج'),
-            onTap: () {
-              m.selected = app;
-              m.policy = 'privacy';
-              m.go('report');
-            },
+            onTap: () => m.openSample(app),
           ),
           smallGap,
         ],

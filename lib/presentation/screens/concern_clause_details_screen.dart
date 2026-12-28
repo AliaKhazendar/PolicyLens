@@ -6,53 +6,20 @@ class ConcernClauseDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = LensScope.of(context);
     String l(String en, String ar) => context.l(en, ar);
-    final details = [
-      (
-        l('Activity may personalize advertising.', 'قد يخصص النشاط الإعلانات.'),
-        l(
-          'After watching bicycle videos, you may see ads for bike helmets.',
-          'بعد مشاهدة فيديوهات الدراجات قد ترى إعلانات لخوذات الدراجات.',
-        ),
-        l('Review advertising preferences.', 'راجع تفضيلات الإعلانات.'),
-      ),
-      (
-        l(
-          'Activity on partner sites may be associated with an account.',
-          'قد يرتبط النشاط على مواقع الشركاء بالحساب.',
-        ),
-        l(
-          'A visit to a shopping site might inform suggestions in the app.',
-          'قد تؤثر زيارة متجر على الاقتراحات داخل التطبيق.',
-        ),
-        l(
-          'Review off-app activity and sharing controls.',
-          'راجع إعدادات النشاط خارج التطبيق ومشاركة البيانات.',
-        ),
-      ),
-      (
-        l(
-          'Some records may remain after deletion.',
-          'قد تبقى بعض السجلات بعد الحذف.',
-        ),
-        l(
-          'A dispute record might be kept after an account is removed.',
-          'قد يحتفظ بسجل نزاع بعد إزالة الحساب.',
-        ),
-        l(
-          'Check retention exceptions and available deletion options.',
-          'تحقق من استثناءات الاحتفاظ وخيارات الحذف المتاحة.',
-        ),
-      ),
-    ][m.concern];
+    final concern = m.report.concerns[m.concern];
     return LensPage(
       children: [
+        if (m.report.isDemo) ...[
+          SourceStatusBadge(label: demoNotice(context)),
+          gap,
+        ],
         ScreenHeader(
-          title: concernTitle(context, m.concern),
+          title: concern.title.resolve(m.arabic),
           subtitle:
               '${m.selected.title(m.arabic)} · ${policyLabel(context, m.policy)}',
         ),
         gap,
-        ReviewPriorityBadge(level: [1, 2, 0][m.concern]),
+        ReviewPriorityBadge(level: concern.priority),
         largeGap,
         LensPanel(
           child: Column(
@@ -63,14 +30,14 @@ class ConcernClauseDetailsScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               smallGap,
-              Text(details.$1),
+              Text(concern.explanation.resolve(m.arabic)),
               gap,
               Text(
                 l('Everyday example', 'مثال يومي'),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               smallGap,
-              Text(details.$2),
+              Text(concern.example.resolve(m.arabic)),
             ],
           ),
         ),
@@ -80,20 +47,15 @@ class ConcernClauseDetailsScreen extends StatelessWidget {
             'Why it matters and possible impact',
             'الأهمية والتأثير المحتمل',
           ),
-          child: Text(details.$1),
+          child: Text(concern.explanation.resolve(m.arabic)),
         ),
         ExpandableSection(
           title: l('Practical precautions', 'احتياطات عملية'),
-          child: Text(details.$3),
+          child: Text(concern.precaution.resolve(m.arabic)),
         ),
         ExpandableSection(
           title: l('Relevant wording and source', 'النص ذي الصلة والمصدر'),
-          child: Text(
-            l(
-              'Illustrative wording only. No official clause has been verified.',
-              'نص توضيحي فقط. لم يتم التحقق من بند رسمي.',
-            ),
-          ),
+          child: Text(concern.evidence.wording.resolve(m.arabic)),
         ),
         gap,
         SecondaryButton(

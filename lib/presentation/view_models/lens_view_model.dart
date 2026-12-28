@@ -1,3 +1,7 @@
+import '../../analysis/analysis_service.dart';
+import '../../analysis/analysis_session.dart';
+import '../../analysis/mock_analysis_service.dart';
+import '../../analysis/models.dart';
 import '../../core/theme/design.dart';
 
 class DemoApplication {
@@ -18,6 +22,13 @@ const demoApplications = [
 ];
 
 class LensViewModel extends ChangeNotifier {
+  LensViewModel({AnalysisService service = const MockAnalysisService()})
+    : _analysis = AnalysisSession(service);
+  final AnalysisSession _analysis;
+  AnalysisReport get report => _analysis.report;
+  AnalysisStatus get status => _analysis.status;
+  final _snapshots = <String, AnalysisReport>{};
+
   bool arabic = false, guest = true;
   String page = 'splash',
       query = '',
@@ -27,9 +38,9 @@ class LensViewModel extends ChangeNotifier {
   String policy = 'privacy', source = 'sample', input = '', name = 'Samira';
   String? error;
   DemoApplication selected = demoApplications.first;
-  int tab = 0, concern = 0, stage = 0;
+  int tab = 0, concern = 0;
   final List<(String, int)> _stack = [];
-  final List<String> saved = [];
+  List<String> get saved => _snapshots.keys.toList(growable: false);
   bool get showNavigation => ![
     'splash',
     'onboarding',
@@ -133,59 +144,70 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void preview() {
-    final uri = Uri.tryParse(input.trim());
-    if (source == 'url' &&
-        (uri == null ||
-            !['http', 'https'].contains(uri.scheme) ||
-            !uri.host.contains('.') ||
-            uri.host.startsWith('.') ||
-            uri.host.contains('..'))) {
-      error = 'url';
+    final request = AnalysisRequest(
+      application: selected.name,
+      policy: PolicyType.values.byName(policy),
+      source: PolicySource.values.byName(source),
+      input: input,
+    );
+    if (!request.isValid) {
+      error = source;
       notifyListeners();
       return;
     }
-    if (source == 'text' && input.trim().isEmpty) {
-      error = 'text';
-      notifyListeners();
-      return;
-    }
-    stage = 0;
+    _analysis.start(request);
     go('loading');
   }
 
   void advance() {
     if (page != 'loading') return;
-    if (stage >= 2) {
-      go('report', replace: true);
-    } else {
-      stage++;
-      notifyListeners();
+    switch (_analysis.advance()) {
+      case AnalysisStatus.complete:
+        go('report', replace: true);
+      case AnalysisStatus.failed:
+        back();
+        error = 'analysis';
+        notifyListeners();
+      default:
+        notifyListeners();
     }
   }
 
+  void openSample(DemoApplication app) {
+    selected = app;
+    policy = 'privacy';
+    _analysis.show(
+      const MockAnalysisService().sample(app.name, PolicyType.privacy),
+    );
+    go('report');
+  }
+
   String get reportKey => '${selected.name}:$policy';
-  bool get isSaved => saved.contains(reportKey);
+  bool get isSaved => _snapshots.containsKey(reportKey);
   void save() {
     if (guest) {
       go('guestPrompt');
       return;
     }
-    if (!isSaved) saved.add(reportKey);
+    if (!isSaved) {
+      _snapshots[reportKey] = report;
+    }
     notifyListeners();
   }
 
   void openSaved(String key) {
-    final parts = key.split(':');
+    final snapshot = _snapshots[key];
+    if (snapshot == null) return;
     selected = demoApplications.firstWhere(
-      (a) => a.name == parts.first,
-      orElse: () => demoApplications.first,
+      (app) => app.name == snapshot.application,
     );
-    policy = parts.length > 1 ? parts[1] : 'privacy';
+    policy = snapshot.policy.name;
+    _analysis.show(snapshot);
     go('saved');
   }
 
   void removeSaved() {
-    saved.remove(reportKey);
+    _snapshots.remove(reportKey);
     back();
   }
 
@@ -208,7 +230,7 @@ class LensViewModel extends ChangeNotifier {
     guest = true;
     page = 'welcome';
     tab = 0;
-    saved.clear();
+    _snapshots.clear();
     _stack.clear();
     notifyListeners();
   }

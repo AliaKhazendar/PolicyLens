@@ -50,7 +50,7 @@ class PolicySourceScreen extends StatelessWidget {
                 : l('Policy text', 'نص السياسة'),
             maxLines: m.source == 'text' ? 6 : 1,
             onChanged: m.setInput,
-            error: m.error == null
+            error: m.error != m.source
                 ? null
                 : l('Enter a valid value.', 'أدخل قيمة صحيحة.'),
           ),
@@ -77,6 +77,13 @@ class PolicySourceScreen extends StatelessWidget {
           ),
         ),
         largeGap,
+        if (m.error == 'analysis')
+          Text(
+            l(
+              'Could not prepare the preview. Try again.',
+              'تعذر تحضير المعاينة. حاول مرة أخرى.',
+            ),
+          ),
         PrimaryButton(
           label: l('Preview analysis', 'معاينة التحليل'),
           onPressed: m.preview,

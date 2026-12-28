@@ -30,7 +30,7 @@ class AnalysisLoadingScreen extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         largeGap,
-        AnalysisStageIndicator(stage: m.stage),
+        AnalysisStageIndicator(stage: m.status.index),
       ],
     );
   }

@@ -61,8 +61,8 @@ class LensPage extends StatelessWidget {
 String policyLabel(BuildContext c, String kind) => kind == 'privacy'
     ? c.l('Privacy Policy', 'سياسة الخصوصية')
     : c.l('Terms of Service', 'شروط الخدمة');
-String concernTitle(BuildContext c, int i) => [
-  c.l('Activity-based advertising', 'الإعلانات المبنية على النشاط'),
-  c.l('Activity from partner websites', 'النشاط من مواقع الشركاء'),
-  c.l('Retention after deletion', 'الاحتفاظ بعد الحذف'),
-][i];
+
+String demoNotice(BuildContext context) => context.l(
+  'Illustrative demo data. No submitted policy was analyzed.',
+  'بيانات تجريبية توضيحية. لم يتم تحليل أي سياسة مُرسلة.',
+);

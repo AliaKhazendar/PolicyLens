@@ -28,7 +28,7 @@ class LensViewModel extends ChangeNotifier {
   String? error;
   DemoApplication selected = demoApplications.first;
   int tab = 0, concern = 0, stage = 0;
-  final List<String> _stack = [];
+  final List<(String, int)> _stack = [];
   final List<String> saved = [];
   bool get showNavigation => ![
     'splash',
@@ -41,14 +41,23 @@ class LensViewModel extends ChangeNotifier {
     'guestPrompt',
   ].contains(page);
   void go(String next, {bool replace = false}) {
-    if (!replace && page != next) _stack.add(page);
+    if (!replace && page != next) _stack.add((page, tab));
     page = next;
     error = null;
     notifyListeners();
   }
 
   void back() {
-    page = _stack.isEmpty ? 'home' : _stack.removeLast();
+    if (_stack.isNotEmpty) {
+      final (previousPage, previousTab) = _stack.removeLast();
+      page = previousPage;
+      tab = previousTab;
+    } else if (page == 'splash' || page == 'welcome') {
+      return;
+    } else {
+      page = 'home';
+      tab = 0;
+    }
     error = null;
     notifyListeners();
   }
@@ -128,7 +137,9 @@ class LensViewModel extends ChangeNotifier {
     if (source == 'url' &&
         (uri == null ||
             !['http', 'https'].contains(uri.scheme) ||
-            !uri.host.contains('.'))) {
+            !uri.host.contains('.') ||
+            uri.host.startsWith('.') ||
+            uri.host.contains('..'))) {
       error = 'url';
       notifyListeners();
       return;

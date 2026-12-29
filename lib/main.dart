@@ -4,8 +4,39 @@ import 'core/theme/design.dart';
 import 'presentation/screens/screens.dart';
 import 'presentation/view_models/lens_view_model.dart';
 import 'presentation/widgets/widgets.dart';
+import 'services/supabase_service.dart';
 
-void main() => runApp(const PolicyLensApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SupabaseService? service;
+  try {
+    service = await SupabaseService.initialize();
+  } on FormatException {
+    debugPrint('Supabase configuration invalid. Using demo mode.');
+  } catch (_) {
+    debugPrint('Supabase initialization failed. Using demo mode.');
+  }
+  runApp(const PolicyLensApp());
+
+  if (const bool.fromEnvironment('SUPABASE_SMOKE_TEST')) {
+    if (service == null) {
+      debugPrint('Catalog check skipped. Supabase is not configured.');
+      return;
+    }
+    try {
+      final found = await service.checkCatalog();
+      debugPrint(
+        found
+            ? 'Catalog check passed. Application found.'
+            : 'Catalog reachable. No applications visible.',
+      );
+    } catch (_) {
+      debugPrint(
+        'Catalog check failed. Check configuration, network and read access.',
+      );
+    }
+  }
+}
 
 class PolicyLensApp extends StatefulWidget {
   const PolicyLensApp({super.key});

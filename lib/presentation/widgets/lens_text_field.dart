@@ -12,6 +12,7 @@ class LensTextField extends StatefulWidget {
     this.controller,
     this.error,
     this.keyboardType,
+    this.textCapitalization = TextCapitalization.none,
   });
   final String label;
   final String? hint, error;
@@ -21,6 +22,7 @@ class LensTextField extends StatefulWidget {
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
   final TextInputType? keyboardType;
+  final TextCapitalization textCapitalization;
   @override
   State<LensTextField> createState() => _LensTextFieldState();
 }
@@ -37,6 +39,7 @@ class _LensTextFieldState extends State<LensTextField> {
         controller: widget.controller,
         onChanged: widget.onChanged,
         keyboardType: widget.keyboardType,
+        textCapitalization: widget.textCapitalization,
         obscureText: widget.obscure && !visible,
         maxLines: widget.obscure ? 1 : widget.maxLines,
         decoration: InputDecoration(

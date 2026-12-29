@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local Dart defines
+/config/*.json
+!/config/example.json
+.env
+.env.*
+!.env.example

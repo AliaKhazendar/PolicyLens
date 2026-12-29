@@ -1,0 +1,252 @@
+import '../../analysis/analysis_service.dart';
+import '../../analysis/analysis_session.dart';
+import '../../analysis/mock_analysis_service.dart';
+import '../../analysis/models.dart';
+import '../../core/theme/design.dart';
+
+class DemoApplication {
+  const DemoApplication(this.name, this.category, this.arName, this.arCategory);
+  final String name, category, arName, arCategory;
+  String title(bool ar) => ar ? arName : name;
+  String subtitle(bool ar) => ar ? arCategory : category;
+}
+
+const demoApplications = [
+  DemoApplication('Facebook', 'Social Media', 'فيسبوك', 'التواصل الاجتماعي'),
+  DemoApplication('Instagram', 'Social Media', 'إنستغرام', 'التواصل الاجتماعي'),
+  DemoApplication('WhatsApp', 'Communication', 'واتساب', 'التواصل'),
+  DemoApplication('YouTube', 'Entertainment', 'يوتيوب', 'الترفيه'),
+  DemoApplication('TikTok', 'Entertainment', 'تيك توك', 'الترفيه'),
+  DemoApplication('Google', 'Productivity', 'جوجل', 'الإنتاجية'),
+  DemoApplication('Netflix', 'Entertainment', 'نتفليكس', 'الترفيه'),
+];
+
+class LensViewModel extends ChangeNotifier {
+  LensViewModel({AnalysisService service = const MockAnalysisService()})
+    : _analysis = AnalysisSession(service);
+  final AnalysisSession _analysis;
+  AnalysisReport get report => _analysis.report;
+  AnalysisStatus get status => _analysis.status;
+  final _snapshots = <String, AnalysisReport>{};
+
+  bool arabic = false, guest = true;
+  String page = 'splash',
+      query = '',
+      historyQuery = '',
+      category = '',
+      historyFilter = '';
+  String policy = 'privacy', source = 'sample', input = '', name = 'Samira';
+  String? error;
+  DemoApplication selected = demoApplications.first;
+  int tab = 0, concern = 0;
+  final List<(String, int)> _stack = [];
+  List<String> get saved => _snapshots.keys.toList(growable: false);
+  bool get showNavigation => ![
+    'splash',
+    'onboarding',
+    'welcome',
+    'login',
+    'signup',
+    'forgot',
+    'reset',
+    'guestPrompt',
+  ].contains(page);
+  void go(String next, {bool replace = false}) {
+    if (!replace && page != next) _stack.add((page, tab));
+    page = next;
+    error = null;
+    notifyListeners();
+  }
+
+  void back() {
+    if (_stack.isNotEmpty) {
+      final (previousPage, previousTab) = _stack.removeLast();
+      page = previousPage;
+      tab = previousTab;
+    } else if (page == 'splash' || page == 'welcome') {
+      return;
+    } else {
+      page = 'home';
+      tab = 0;
+    }
+    error = null;
+    notifyListeners();
+  }
+
+  void selectTab(int index) {
+    if (index == 2 && guest) {
+      go('guestPrompt');
+      return;
+    }
+    if (index == 3 && guest) {
+      go('profile');
+      tab = 3;
+    } else {
+      tab = index;
+      page = ['home', 'explore', 'history', 'profile'][index];
+      _stack.clear();
+      error = null;
+    }
+    notifyListeners();
+  }
+
+  void language(bool value) {
+    arabic = value;
+    notifyListeners();
+  }
+
+  void enter(bool asGuest) {
+    guest = asGuest;
+    tab = 0;
+    page = 'home';
+    _stack.clear();
+    notifyListeners();
+  }
+
+  void selectApp(DemoApplication app) {
+    selected = app;
+    go('details');
+  }
+
+  void selectPolicy(String value) {
+    policy = value;
+    source = 'sample';
+    input = '';
+    go('source');
+  }
+
+  void updateQuery(String value) {
+    query = value;
+    notifyListeners();
+  }
+
+  void selectCategory(String value) {
+    category = category == value ? '' : value;
+    notifyListeners();
+  }
+
+  List<DemoApplication> get results => demoApplications.where((app) {
+    final q = query.trim().toLowerCase();
+    return (q.isEmpty ||
+            app.name.toLowerCase().contains(q) ||
+            app.arName.contains(q)) &&
+        (category.isEmpty || app.category == category);
+  }).toList();
+  void setSource(String value) {
+    source = value;
+    input = '';
+    error = null;
+    notifyListeners();
+  }
+
+  void setInput(String value) {
+    input = value;
+  }
+
+  void preview() {
+    final request = AnalysisRequest(
+      application: selected.name,
+      policy: PolicyType.values.byName(policy),
+      source: PolicySource.values.byName(source),
+      input: input,
+    );
+    if (!request.isValid) {
+      error = source;
+      notifyListeners();
+      return;
+    }
+    _analysis.start(request);
+    go('loading');
+  }
+
+  void advance() {
+    if (page != 'loading') return;
+    switch (_analysis.advance()) {
+      case AnalysisStatus.complete:
+        go('report', replace: true);
+      case AnalysisStatus.failed:
+        back();
+        error = 'analysis';
+        notifyListeners();
+      default:
+        notifyListeners();
+    }
+  }
+
+  void openSample(DemoApplication app) {
+    selected = app;
+    policy = 'privacy';
+    _analysis.show(
+      const MockAnalysisService().sample(app.name, PolicyType.privacy),
+    );
+    go('report');
+  }
+
+  String get reportKey => '${selected.name}:$policy';
+  bool get isSaved => _snapshots.containsKey(reportKey);
+  void save() {
+    if (guest) {
+      go('guestPrompt');
+      return;
+    }
+    if (!isSaved) {
+      _snapshots[reportKey] = report;
+    }
+    notifyListeners();
+  }
+
+  void openSaved(String key) {
+    final snapshot = _snapshots[key];
+    if (snapshot == null) return;
+    selected = demoApplications.firstWhere(
+      (app) => app.name == snapshot.application,
+    );
+    policy = snapshot.policy.name;
+    _analysis.show(snapshot);
+    go('saved');
+  }
+
+  void removeSaved() {
+    _snapshots.remove(reportKey);
+    back();
+  }
+
+  void openConcern(int index) {
+    concern = index;
+    go('concern');
+  }
+
+  void updateHistory(String value) {
+    historyQuery = value;
+    notifyListeners();
+  }
+
+  void filterHistory(String value) {
+    historyFilter = value;
+    notifyListeners();
+  }
+
+  void logout() {
+    guest = true;
+    page = 'welcome';
+    tab = 0;
+    _snapshots.clear();
+    _stack.clear();
+    notifyListeners();
+  }
+
+  void invalid() {
+    error = 'form';
+    notifyListeners();
+  }
+}
+
+class LensScope extends InheritedNotifier<LensViewModel> {
+  const LensScope({
+    super.key,
+    required LensViewModel model,
+    required super.child,
+  }) : super(notifier: model);
+  static LensViewModel of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<LensScope>()!.notifier!;
+}

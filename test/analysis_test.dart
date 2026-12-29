@@ -1,0 +1,157 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:policylens/analysis/analysis_service.dart';
+import 'package:policylens/analysis/analysis_session.dart';
+import 'package:policylens/analysis/mock_analysis_service.dart';
+import 'package:policylens/analysis/models.dart';
+import 'package:policylens/main.dart';
+import 'package:policylens/presentation/view_models/lens_view_model.dart';
+
+class PendingService implements AnalysisService {
+  final requests = <Completer<AnalysisReport>>[];
+
+  @override
+  Future<AnalysisReport> analyze(AnalysisRequest request) {
+    final result = Completer<AnalysisReport>();
+    requests.add(result);
+    return result.future;
+  }
+}
+
+void main() {
+  const mock = MockAnalysisService();
+  AnalysisRequest request(PolicySource source, [String input = '']) =>
+      AnalysisRequest(
+        application: 'Facebook',
+        policy: PolicyType.privacy,
+        source: source,
+        input: input,
+      );
+
+  test('Validation depends on the selected source', () {
+    expect(request(PolicySource.sample).isValid, isTrue);
+    expect(request(PolicySource.text, '   ').isValid, isFalse);
+    expect(request(PolicySource.text, 'Terms').isValid, isTrue);
+    expect(request(PolicySource.url, 'https://.example.com').isValid, isFalse);
+    expect(request(PolicySource.url, 'https://example.com').isValid, isTrue);
+  });
+
+  test('Invalid input never produces a fallback sample', () async {
+    await expectLater(
+      mock.analyze(request(PolicySource.url, 'invalid')),
+      throwsArgumentError,
+    );
+    await expectLater(
+      mock.analyze(request(PolicySource.text)),
+      throwsArgumentError,
+    );
+  });
+
+  test('Mock reports use only sample content for every source', () async {
+    final sample = await mock.analyze(request(PolicySource.sample));
+    for (final input in [
+      request(PolicySource.url, 'https://example.com/private'),
+      request(PolicySource.text, 'Unique submitted policy text'),
+    ]) {
+      final report = await mock.analyze(input);
+      expect(report.isDemo, isTrue);
+      expect(report.source, PolicySource.sample);
+      expect(report.summary, sample.summary);
+      expect(report.sections, sample.sections);
+      expect(report.concerns, sample.concerns);
+      expect(report.guidance.message.en, sample.guidance.message.en);
+      expect(report.concerns.every((c) => !c.evidence.verified), isTrue);
+      expect(() => report.concerns.clear(), throwsUnsupportedError);
+    }
+  });
+
+  test('Both policy types and every catalog app have bilingual examples', () {
+    for (final app in demoApplications) {
+      final privacy = mock.sample(app.name, PolicyType.privacy);
+      final terms = mock.sample(app.name, PolicyType.terms);
+      expect(privacy.summary[1].en, isNot(terms.summary[1].en));
+      expect(terms.summary[1].ar, contains('الشروط'));
+      expect(privacy.application, app.name);
+      expect(privacy.concerns.map((c) => c.priority), [1, 2, 0]);
+      for (final text in [
+        ...privacy.summary,
+        privacy.guidance.message,
+        for (final c in privacy.concerns) ...[
+          c.title,
+          c.explanation,
+          c.example,
+          c.precaution,
+          c.evidence.wording,
+        ],
+      ]) {
+        expect(text.resolve(false), matches(RegExp('[A-Za-z]')));
+        expect(text.resolve(true), matches(RegExp('[ء-ي]')));
+      }
+    }
+  });
+
+  test('A delayed older response cannot replace a newer preview', () async {
+    final service = PendingService();
+    final session = AnalysisSession(service);
+    final first = session.start(request(PolicySource.sample));
+    final second = session.start(request(PolicySource.text, 'New input'));
+    expect(session.advance(), AnalysisStatus.reviewing);
+    expect(session.advance(), AnalysisStatus.opening);
+    expect(session.advance(), AnalysisStatus.opening);
+    final current = mock.sample('Facebook', PolicyType.privacy);
+    service.requests.last.complete(current);
+    await second;
+    service.requests.first.complete(mock.sample('Instagram', PolicyType.terms));
+    await first;
+    expect(session.advance(), AnalysisStatus.complete);
+    expect(session.report, same(current));
+  });
+
+  test('Service failure returns to source without showing a report', () async {
+    final service = PendingService();
+    final model = LensViewModel(service: service);
+    addTearDown(model.dispose);
+    model.selectPolicy('privacy');
+    model.preview();
+    service.requests.single.completeError(StateError('preview unavailable'));
+    await Future<void>.delayed(Duration.zero);
+    model.advance();
+    expect(model.page, 'source');
+    expect(model.error, 'analysis');
+  });
+
+  testWidgets('Demo notice follows the locale and the saved snapshot', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PolicyLensApp());
+    final model = tester.widget<LensScope>(find.byType(LensScope)).notifier!;
+    model.enter(false);
+    model.selectPolicy('terms');
+    model.setSource('text');
+    model.setInput('Unique submitted policy text');
+    model.preview();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Illustrative demo data'), findsOneWidget);
+    expect(find.textContaining('Unique submitted'), findsNothing);
+    final original = model.report;
+    model.save();
+    model.selectTab(2);
+    model.openSample(demoApplications.last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Illustrative demo data'), findsOneWidget);
+    model.back();
+    model.openSaved(model.saved.single);
+    model.language(true);
+    await tester.pumpAndSettle();
+    expect(model.report, same(original));
+    expect(find.textContaining('بيانات تجريبية توضيحية'), findsOneWidget);
+    expect(find.textContaining('تصف الشروط النموذجية'), findsOneWidget);
+    model.openConcern(0);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('بيانات تجريبية توضيحية'), findsOneWidget);
+    expect(find.text('قد يخصص النشاط الإعلانات.'), findsOneWidget);
+  });
+}

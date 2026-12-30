@@ -5,22 +5,14 @@ import '../../analysis/models.dart';
 import '../../core/theme/design.dart';
 import '../../services/supabase_service.dart';
 
+part 'application_catalog.dart';
+
 class DemoApplication {
   const DemoApplication(this.name, this.category, this.arName, this.arCategory);
   final String name, category, arName, arCategory;
   String title(bool ar) => ar ? arName : name;
   String subtitle(bool ar) => ar ? arCategory : category;
 }
-
-const demoApplications = [
-  DemoApplication('Facebook', 'Social Media', 'فيسبوك', 'التواصل الاجتماعي'),
-  DemoApplication('Instagram', 'Social Media', 'إنستغرام', 'التواصل الاجتماعي'),
-  DemoApplication('WhatsApp', 'Communication', 'واتساب', 'التواصل'),
-  DemoApplication('YouTube', 'Entertainment', 'يوتيوب', 'الترفيه'),
-  DemoApplication('TikTok', 'Entertainment', 'تيك توك', 'الترفيه'),
-  DemoApplication('Google', 'Productivity', 'جوجل', 'الإنتاجية'),
-  DemoApplication('Netflix', 'Entertainment', 'نتفليكس', 'الترفيه'),
-];
 
 class LensViewModel extends ChangeNotifier {
   LensViewModel({
@@ -31,7 +23,8 @@ class LensViewModel extends ChangeNotifier {
     if (user != null) {
       guest = false;
       page = 'home';
-      name = (user.userMetadata?['full_name'] as String?) ??
+      name =
+          (user.userMetadata?['full_name'] as String?) ??
           user.email?.split('@').first ??
           'User';
     }
@@ -128,6 +121,40 @@ class LensViewModel extends ChangeNotifier {
     go('source');
   }
 
+  List<(String, String)> get categories {
+    final seen = <String>{};
+    return [
+      (
+        'Finance and banking',
+        arabic ? 'المالية والبنوك' : 'Finance and banking',
+      ),
+      for (final app in demoApplications)
+        if (seen.add(app.category)) (app.category, app.subtitle(arabic)),
+    ];
+  }
+
+  bool isFinanceCategory(String value) => [
+    'bank',
+    'payment',
+    'fintech',
+    'investing',
+    'wallet',
+  ].any((term) => value.toLowerCase().contains(term));
+
+  void enterCustomPolicy() {
+    final label = query.trim();
+    selected = DemoApplication(
+      label.isEmpty ? 'Custom application' : label,
+      'Other',
+      label.isEmpty ? 'تطبيق مخصص' : label,
+      'أخرى',
+    );
+    policy = 'privacy';
+    source = 'url';
+    input = '';
+    go('source');
+  }
+
   void updateQuery(String value) {
     query = value;
     notifyListeners();
@@ -142,8 +169,13 @@ class LensViewModel extends ChangeNotifier {
     final q = query.trim().toLowerCase();
     return (q.isEmpty ||
             app.name.toLowerCase().contains(q) ||
-            app.arName.contains(q)) &&
-        (category.isEmpty || app.category == category);
+            app.arName.toLowerCase().contains(q) ||
+            app.category.toLowerCase().contains(q) ||
+            app.arCategory.contains(q)) &&
+        (category.isEmpty ||
+            app.category == category ||
+            (category == 'Finance and banking' &&
+                isFinanceCategory(app.category)));
   }).toList();
   void setSource(String value) {
     source = value;
@@ -211,9 +243,16 @@ class LensViewModel extends ChangeNotifier {
   void openSaved(String key) {
     final snapshot = _snapshots[key];
     if (snapshot == null) return;
-    selected = demoApplications.firstWhere(
-      (app) => app.name == snapshot.application,
-    );
+    selected =
+        demoApplications
+            .where((app) => app.name == snapshot.application)
+            .firstOrNull ??
+        DemoApplication(
+          snapshot.application,
+          'Other',
+          snapshot.application,
+          'أخرى',
+        );
     policy = snapshot.policy.name;
     _analysis.show(snapshot);
     go('saved');

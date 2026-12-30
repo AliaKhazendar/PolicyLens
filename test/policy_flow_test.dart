@@ -44,15 +44,16 @@ void main() {
   test('English and Arabic queries respect category in either locale', () {
     for (final arabic in [false, true]) {
       model.language(arabic);
-      model.selectCategory('Social Media');
+      final category = demoApplications.first.category;
+      model.selectCategory(category);
       for (final query in ['  FaCe  ', ' فيس ']) {
         model.updateQuery(query);
         expect(model.results.single.name, 'Facebook');
       }
-      model.updateQuery('واتساب');
+      model.updateQuery('Netflix');
       expect(model.results, isEmpty);
-      model.selectCategory('Social Media');
-      expect(model.results.single.name, 'WhatsApp');
+      model.selectCategory(category);
+      expect(model.results.single.name, 'Netflix');
     }
   });
 

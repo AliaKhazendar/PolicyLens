@@ -46,6 +46,7 @@ class HomeScreen extends StatelessWidget {
         for (final app in demoApplications.take(4)) ...[
           ApplicationCard(
             name: app.title(m.arabic),
+            iconName: app.name,
             category: app.subtitle(m.arabic),
             onTap: () => m.selectApp(app),
           ),

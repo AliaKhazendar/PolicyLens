@@ -1,0 +1,3782 @@
+[
+  {
+    "number": 1,
+    "name_en": "ChatGPT",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 2,
+    "name_en": "Gemini",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 3,
+    "name_en": "Claude",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 4,
+    "name_en": "Microsoft Copilot",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 5,
+    "name_en": "Perplexity",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 6,
+    "name_en": "Poe",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 7,
+    "name_en": "Character.AI",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 8,
+    "name_en": "Meta AI",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 9,
+    "name_en": "Grok",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 10,
+    "name_en": "Mistral Le Chat",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 11,
+    "name_en": "DeepSeek",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 12,
+    "name_en": "Qwen Chat",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 13,
+    "name_en": "Pi",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 14,
+    "name_en": "You.com",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 15,
+    "name_en": "Phind",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 16,
+    "name_en": "HuggingChat",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 17,
+    "name_en": "Kimi",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 18,
+    "name_en": "Jasper",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 19,
+    "name_en": "Writesonic",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 20,
+    "name_en": "Replika",
+    "name_ar": null,
+    "category_en": "AI assistants and AI services",
+    "category_ar": "مساعدات وخدمات الذكاء الاصطناعي"
+  },
+  {
+    "number": 21,
+    "name_en": "Reverso",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 22,
+    "name_en": "DeepL",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 23,
+    "name_en": "Google Translate",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 24,
+    "name_en": "Microsoft Translator",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 25,
+    "name_en": "Apple Translate",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 26,
+    "name_en": "Naver Papago",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 27,
+    "name_en": "Yandex Translate",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 28,
+    "name_en": "Linguee",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 29,
+    "name_en": "WordReference",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 30,
+    "name_en": "Cambridge Dictionary",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 31,
+    "name_en": "Merriam-Webster",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 32,
+    "name_en": "Oxford Learner's Dictionaries",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 33,
+    "name_en": "Collins Dictionary",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 34,
+    "name_en": "Dictionary.com",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 35,
+    "name_en": "Wiktionary",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 36,
+    "name_en": "Forvo",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 37,
+    "name_en": "iTranslate",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 38,
+    "name_en": "PROMT Translator",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 39,
+    "name_en": "SYSTRAN Translate",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 40,
+    "name_en": "Babylon Translator",
+    "name_ar": null,
+    "category_en": "Translation and language references",
+    "category_ar": "الترجمة والقواميس"
+  },
+  {
+    "number": 41,
+    "name_en": "Instagram",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 42,
+    "name_en": "Facebook",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 43,
+    "name_en": "Threads",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 44,
+    "name_en": "X",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 45,
+    "name_en": "TikTok",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 46,
+    "name_en": "Snapchat",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 47,
+    "name_en": "Reddit",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 48,
+    "name_en": "Pinterest",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 49,
+    "name_en": "Tumblr",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 50,
+    "name_en": "LinkedIn",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 51,
+    "name_en": "Mastodon",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 52,
+    "name_en": "Bluesky",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 53,
+    "name_en": "Discord",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 54,
+    "name_en": "Telegram",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 55,
+    "name_en": "WhatsApp",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 56,
+    "name_en": "Signal",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 57,
+    "name_en": "Viber",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 58,
+    "name_en": "LINE",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 59,
+    "name_en": "WeChat",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 60,
+    "name_en": "KakaoTalk",
+    "name_ar": null,
+    "category_en": "Social networks and messaging",
+    "category_ar": "التواصل الاجتماعي والمراسلة"
+  },
+  {
+    "number": 61,
+    "name_en": "YouTube",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 62,
+    "name_en": "Netflix",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 63,
+    "name_en": "Prime Video",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 64,
+    "name_en": "Disney+",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 65,
+    "name_en": "Max",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 66,
+    "name_en": "Hulu",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 67,
+    "name_en": "Apple TV+",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 68,
+    "name_en": "Paramount+",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 69,
+    "name_en": "Peacock",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 70,
+    "name_en": "Crunchyroll",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 71,
+    "name_en": "STARZPLAY",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 72,
+    "name_en": "Shahid",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 73,
+    "name_en": "TOD",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 74,
+    "name_en": "Awaan",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 75,
+    "name_en": "Watch iT",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 76,
+    "name_en": "Roya TV",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 77,
+    "name_en": "Vimeo",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 78,
+    "name_en": "Dailymotion",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 79,
+    "name_en": "Twitch",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 80,
+    "name_en": "Pluto TV",
+    "name_ar": null,
+    "category_en": "Video and streaming",
+    "category_ar": "الفيديو والبث"
+  },
+  {
+    "number": 81,
+    "name_en": "Spotify",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 82,
+    "name_en": "Apple Music",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 83,
+    "name_en": "YouTube Music",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 84,
+    "name_en": "Amazon Music",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 85,
+    "name_en": "Deezer",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 86,
+    "name_en": "Tidal",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 87,
+    "name_en": "SoundCloud",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 88,
+    "name_en": "Bandcamp",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 89,
+    "name_en": "Audiomack",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 90,
+    "name_en": "Anghami",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 91,
+    "name_en": "Qobuz",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 92,
+    "name_en": "Pandora",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 93,
+    "name_en": "iHeartRadio",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 94,
+    "name_en": "TuneIn",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 95,
+    "name_en": "Audible",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 96,
+    "name_en": "Storytel",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 97,
+    "name_en": "Pocket Casts",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 98,
+    "name_en": "Overcast",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 99,
+    "name_en": "Podcast Addict",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 100,
+    "name_en": "Mixcloud",
+    "name_ar": null,
+    "category_en": "Music and podcasts",
+    "category_ar": "الموسيقى والبودكاست"
+  },
+  {
+    "number": 101,
+    "name_en": "Notion",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 102,
+    "name_en": "Evernote",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 103,
+    "name_en": "Microsoft OneNote",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 104,
+    "name_en": "Obsidian",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 105,
+    "name_en": "Google Keep",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 106,
+    "name_en": "Apple Notes",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 107,
+    "name_en": "Todoist",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 108,
+    "name_en": "TickTick",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 109,
+    "name_en": "Trello",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 110,
+    "name_en": "Asana",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 111,
+    "name_en": "ClickUp",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 112,
+    "name_en": "Monday.com",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 113,
+    "name_en": "Linear",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 114,
+    "name_en": "Basecamp",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 115,
+    "name_en": "Airtable",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 116,
+    "name_en": "Coda",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 117,
+    "name_en": "Slite",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 118,
+    "name_en": "Anytype",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 119,
+    "name_en": "Craft",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 120,
+    "name_en": "Any.do",
+    "name_ar": null,
+    "category_en": "Notes, tasks, and personal productivity",
+    "category_ar": "الملاحظات والمهام والإنتاجية"
+  },
+  {
+    "number": 121,
+    "name_en": "Slack",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 122,
+    "name_en": "Zoom",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 123,
+    "name_en": "Google Meet",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 124,
+    "name_en": "Cisco Webex",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 125,
+    "name_en": "GoTo Meeting",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 126,
+    "name_en": "Whereby",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 127,
+    "name_en": "Jitsi Meet",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 128,
+    "name_en": "Miro",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 129,
+    "name_en": "FigJam",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 130,
+    "name_en": "Mural",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 131,
+    "name_en": "Lucidspark",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 132,
+    "name_en": "Mattermost",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 133,
+    "name_en": "Rocket.Chat",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 134,
+    "name_en": "Element",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 135,
+    "name_en": "Twist",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 136,
+    "name_en": "Chanty",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 137,
+    "name_en": "Flock",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 138,
+    "name_en": "RingCentral",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 139,
+    "name_en": "Pumble",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 140,
+    "name_en": "Zulip",
+    "name_ar": null,
+    "category_en": "Team collaboration and meetings",
+    "category_ar": "التعاون والاجتماعات"
+  },
+  {
+    "number": 141,
+    "name_en": "Google Workspace",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 142,
+    "name_en": "Microsoft 365",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 143,
+    "name_en": "Dropbox",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 144,
+    "name_en": "Box",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 145,
+    "name_en": "OneDrive",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 146,
+    "name_en": "iCloud",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 147,
+    "name_en": "Proton Drive",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 148,
+    "name_en": "Nextcloud",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 149,
+    "name_en": "Zoho Workplace",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 150,
+    "name_en": "ONLYOFFICE",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 151,
+    "name_en": "LibreOffice",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 152,
+    "name_en": "WPS Office",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 153,
+    "name_en": "Polaris Office",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 154,
+    "name_en": "Adobe Acrobat",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 155,
+    "name_en": "DocuSign",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 156,
+    "name_en": "PandaDoc",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 157,
+    "name_en": "Dropbox Sign",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 158,
+    "name_en": "Egnyte",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 159,
+    "name_en": "pCloud",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 160,
+    "name_en": "MEGA",
+    "name_ar": null,
+    "category_en": "Cloud storage and office tools",
+    "category_ar": "التخزين وأدوات المكتب"
+  },
+  {
+    "number": 161,
+    "name_en": "GitHub",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 162,
+    "name_en": "GitLab",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 163,
+    "name_en": "Bitbucket",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 164,
+    "name_en": "Stack Overflow",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 165,
+    "name_en": "Replit",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 166,
+    "name_en": "CodeSandbox",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 167,
+    "name_en": "Glitch",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 168,
+    "name_en": "Vercel",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 169,
+    "name_en": "Netlify",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 170,
+    "name_en": "Heroku",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 171,
+    "name_en": "Render",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 172,
+    "name_en": "Railway",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 173,
+    "name_en": "Fly.io",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 174,
+    "name_en": "DigitalOcean",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 175,
+    "name_en": "Amazon Web Services",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 176,
+    "name_en": "Microsoft Azure",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 177,
+    "name_en": "Google Cloud",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 178,
+    "name_en": "Cloudflare",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 179,
+    "name_en": "Postman",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 180,
+    "name_en": "Insomnia",
+    "name_ar": null,
+    "category_en": "Developer and web infrastructure services",
+    "category_ar": "التطوير والبنية التحتية"
+  },
+  {
+    "number": 181,
+    "name_en": "Canva",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 182,
+    "name_en": "Figma",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 183,
+    "name_en": "Adobe Creative Cloud",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 184,
+    "name_en": "Affinity Designer",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 185,
+    "name_en": "Affinity Photo",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 186,
+    "name_en": "Sketch",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 187,
+    "name_en": "Framer",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 188,
+    "name_en": "Webflow",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 189,
+    "name_en": "Wix",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 190,
+    "name_en": "Squarespace",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 191,
+    "name_en": "WordPress.com",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 192,
+    "name_en": "Blender",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 193,
+    "name_en": "Inkscape",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 194,
+    "name_en": "GIMP",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 195,
+    "name_en": "Krita",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 196,
+    "name_en": "Procreate",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 197,
+    "name_en": "CapCut",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 198,
+    "name_en": "Descript",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 199,
+    "name_en": "VEED",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 200,
+    "name_en": "LottieFiles",
+    "name_ar": null,
+    "category_en": "Design and media creation",
+    "category_ar": "التصميم وإنشاء الوسائط"
+  },
+  {
+    "number": 201,
+    "name_en": "Coursera",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 202,
+    "name_en": "edX",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 203,
+    "name_en": "Udemy",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 204,
+    "name_en": "Khan Academy",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 205,
+    "name_en": "Skillshare",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 206,
+    "name_en": "MasterClass",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 207,
+    "name_en": "Brilliant",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 208,
+    "name_en": "Codecademy",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 209,
+    "name_en": "DataCamp",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 210,
+    "name_en": "Pluralsight",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 211,
+    "name_en": "LinkedIn Learning",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 212,
+    "name_en": "FutureLearn",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 213,
+    "name_en": "Udacity",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 214,
+    "name_en": "OpenLearn",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 215,
+    "name_en": "Quizlet",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 216,
+    "name_en": "Chegg",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 217,
+    "name_en": "Brainly",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 218,
+    "name_en": "Photomath",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 219,
+    "name_en": "Babbel",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 220,
+    "name_en": "Memrise",
+    "name_ar": null,
+    "category_en": "Learning and education",
+    "category_ar": "التعليم والتعلم"
+  },
+  {
+    "number": 221,
+    "name_en": "Booking.com",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 222,
+    "name_en": "Airbnb",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 223,
+    "name_en": "Expedia",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 224,
+    "name_en": "Trip.com",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 225,
+    "name_en": "Agoda",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 226,
+    "name_en": "Hotels.com",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 227,
+    "name_en": "Vrbo",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 228,
+    "name_en": "Skyscanner",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 229,
+    "name_en": "KAYAK",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 230,
+    "name_en": "Hopper",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 231,
+    "name_en": "Kiwi.com",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 232,
+    "name_en": "Google Flights",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 233,
+    "name_en": "Momondo",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 234,
+    "name_en": "trivago",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 235,
+    "name_en": "Hostelworld",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 236,
+    "name_en": "Turo",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 237,
+    "name_en": "GetYourGuide",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 238,
+    "name_en": "Viator",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 239,
+    "name_en": "Klook",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 240,
+    "name_en": "Almosafer",
+    "name_ar": null,
+    "category_en": "Travel and accommodation",
+    "category_ar": "السفر والإقامة"
+  },
+  {
+    "number": 241,
+    "name_en": "Uber",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 242,
+    "name_en": "Lyft",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 243,
+    "name_en": "Bolt",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 244,
+    "name_en": "Grab",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 245,
+    "name_en": "Gojek",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 246,
+    "name_en": "DiDi",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 247,
+    "name_en": "Ola",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 248,
+    "name_en": "Cabify",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 249,
+    "name_en": "FREE NOW",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 250,
+    "name_en": "BlaBlaCar",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 251,
+    "name_en": "Lime",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 252,
+    "name_en": "Bird",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 253,
+    "name_en": "TIER",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 254,
+    "name_en": "Deliveroo",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 255,
+    "name_en": "DoorDash",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 256,
+    "name_en": "Instacart",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 257,
+    "name_en": "Glovo",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 258,
+    "name_en": "Wolt",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 259,
+    "name_en": "Just Eat",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 260,
+    "name_en": "Foodpanda",
+    "name_ar": null,
+    "category_en": "Transport and delivery",
+    "category_ar": "النقل والتوصيل"
+  },
+  {
+    "number": 261,
+    "name_en": "Amazon",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 262,
+    "name_en": "eBay",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 263,
+    "name_en": "Etsy",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 264,
+    "name_en": "Walmart",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 265,
+    "name_en": "Target",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 266,
+    "name_en": "AliExpress",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 267,
+    "name_en": "Temu",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 268,
+    "name_en": "SHEIN",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 269,
+    "name_en": "Zara",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 270,
+    "name_en": "H&M",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 271,
+    "name_en": "IKEA",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 272,
+    "name_en": "Best Buy",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 273,
+    "name_en": "Newegg",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 274,
+    "name_en": "Mercado Libre",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 275,
+    "name_en": "Rakuten",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 276,
+    "name_en": "Carrefour",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 277,
+    "name_en": "Lulu Hypermarket",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 278,
+    "name_en": "Kroger",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 279,
+    "name_en": "Costco",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 280,
+    "name_en": "Zalando",
+    "name_ar": null,
+    "category_en": "Shopping and global marketplaces",
+    "category_ar": "التسوق والأسواق"
+  },
+  {
+    "number": 281,
+    "name_en": "PayPal",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 282,
+    "name_en": "Stripe",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 283,
+    "name_en": "Square",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 284,
+    "name_en": "Wise",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 285,
+    "name_en": "Revolut",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 286,
+    "name_en": "Monzo",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 287,
+    "name_en": "N26",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 288,
+    "name_en": "Chime",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 289,
+    "name_en": "Cash App",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 290,
+    "name_en": "Venmo",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 291,
+    "name_en": "Skrill",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 292,
+    "name_en": "Neteller",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 293,
+    "name_en": "WorldRemit",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 294,
+    "name_en": "Remitly",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 295,
+    "name_en": "Western Union",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 296,
+    "name_en": "MoneyGram",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 297,
+    "name_en": "Paysera",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 298,
+    "name_en": "Paystack",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 299,
+    "name_en": "Flutterwave",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 300,
+    "name_en": "Adyen",
+    "name_ar": null,
+    "category_en": "Payments and money transfer",
+    "category_ar": "الدفع وتحويل الأموال"
+  },
+  {
+    "number": 301,
+    "name_en": "Robinhood",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 302,
+    "name_en": "Coinbase",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 303,
+    "name_en": "Kraken",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 304,
+    "name_en": "Binance",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 305,
+    "name_en": "eToro",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 306,
+    "name_en": "Interactive Brokers",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 307,
+    "name_en": "Fidelity",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 308,
+    "name_en": "Charles Schwab",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 309,
+    "name_en": "SoFi",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 310,
+    "name_en": "Betterment",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 311,
+    "name_en": "Wealthfront",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 312,
+    "name_en": "Vanguard",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 313,
+    "name_en": "Hargreaves Lansdown",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 314,
+    "name_en": "Trading 212",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 315,
+    "name_en": "DEGIRO",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 316,
+    "name_en": "Webull",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 317,
+    "name_en": "Public.com",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 318,
+    "name_en": "Bitstamp",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 319,
+    "name_en": "OKX",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 320,
+    "name_en": "Bitpanda",
+    "name_ar": null,
+    "category_en": "Banking and investing",
+    "category_ar": "البنوك والاستثمار"
+  },
+  {
+    "number": 321,
+    "name_en": "MyFitnessPal",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 322,
+    "name_en": "Fitbit",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 323,
+    "name_en": "Strava",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 324,
+    "name_en": "Apple Health",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 325,
+    "name_en": "Google Fit",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 326,
+    "name_en": "Garmin Connect",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 327,
+    "name_en": "Calm",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 328,
+    "name_en": "Headspace",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 329,
+    "name_en": "BetterHelp",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 330,
+    "name_en": "Talkspace",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 331,
+    "name_en": "Zocdoc",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 332,
+    "name_en": "Teladoc",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 333,
+    "name_en": "Ada Health",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 334,
+    "name_en": "WebMD",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 335,
+    "name_en": "Mayo Clinic",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 336,
+    "name_en": "Healthline",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 337,
+    "name_en": "Vezeeta",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 338,
+    "name_en": "Altibbi",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 339,
+    "name_en": "Tebcan",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 340,
+    "name_en": "Clinido",
+    "name_ar": null,
+    "category_en": "Health and fitness",
+    "category_ar": "الصحة واللياقة"
+  },
+  {
+    "number": 341,
+    "name_en": "Steam",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 342,
+    "name_en": "Epic Games Store",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 343,
+    "name_en": "PlayStation Network",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 344,
+    "name_en": "Xbox",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 345,
+    "name_en": "Nintendo eShop",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 346,
+    "name_en": "GOG",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 347,
+    "name_en": "itch.io",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 348,
+    "name_en": "Roblox",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 349,
+    "name_en": "Minecraft",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 350,
+    "name_en": "Fortnite",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 351,
+    "name_en": "Riot Games",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 352,
+    "name_en": "Battle.net",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 353,
+    "name_en": "EA app",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 354,
+    "name_en": "Ubisoft Connect",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 355,
+    "name_en": "GeForce NOW",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 356,
+    "name_en": "Apple Arcade",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 357,
+    "name_en": "Google Play Games",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 358,
+    "name_en": "PUBG Mobile",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 359,
+    "name_en": "Mobile Legends: Bang Bang",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 360,
+    "name_en": "Clash of Clans",
+    "name_ar": null,
+    "category_en": "Games and gaming platforms",
+    "category_ar": "الألعاب والمنصات"
+  },
+  {
+    "number": 361,
+    "name_en": "Google Search",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 362,
+    "name_en": "Bing",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 363,
+    "name_en": "Brave Search",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 364,
+    "name_en": "Yahoo Search",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 365,
+    "name_en": "Ecosia",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 366,
+    "name_en": "Startpage",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 367,
+    "name_en": "Qwant",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 368,
+    "name_en": "Yandex",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 369,
+    "name_en": "Baidu",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 370,
+    "name_en": "Wikipedia",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 371,
+    "name_en": "Wikidata",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 372,
+    "name_en": "Google Maps",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 373,
+    "name_en": "Apple Maps",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 374,
+    "name_en": "Waze",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 375,
+    "name_en": "HERE WeGo",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 376,
+    "name_en": "OpenStreetMap",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 377,
+    "name_en": "Mapbox",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 378,
+    "name_en": "TomTom",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 379,
+    "name_en": "AccuWeather",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 380,
+    "name_en": "The Weather Channel",
+    "name_ar": null,
+    "category_en": "Search, maps, weather, and reference",
+    "category_ar": "البحث والخرائط والطقس"
+  },
+  {
+    "number": 381,
+    "name_en": "Gmail",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 382,
+    "name_en": "Outlook.com",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 383,
+    "name_en": "Yahoo Mail",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 384,
+    "name_en": "Proton Mail",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 385,
+    "name_en": "Tuta Mail",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 386,
+    "name_en": "Fastmail",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 387,
+    "name_en": "Zoho Mail",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 388,
+    "name_en": "Proton VPN",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 389,
+    "name_en": "NordVPN",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 390,
+    "name_en": "ExpressVPN",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 391,
+    "name_en": "Surfshark",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 392,
+    "name_en": "Mullvad VPN",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 393,
+    "name_en": "1Password",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 394,
+    "name_en": "Bitwarden",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 395,
+    "name_en": "Dashlane",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 396,
+    "name_en": "Keeper",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 397,
+    "name_en": "LastPass",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 398,
+    "name_en": "NordPass",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 399,
+    "name_en": "Authy",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 400,
+    "name_en": "Google Authenticator",
+    "name_ar": null,
+    "category_en": "Email, privacy, and account security",
+    "category_ar": "البريد والخصوصية"
+  },
+  {
+    "number": 401,
+    "name_en": "Al Jazeera Arabic",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 402,
+    "name_en": "Al Arabiya",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 403,
+    "name_en": "Sky News Arabia",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 404,
+    "name_en": "Asharq News",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 405,
+    "name_en": "Al Hadath",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 406,
+    "name_en": "Masrawy",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 407,
+    "name_en": "Youm7",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 408,
+    "name_en": "Almasry Alyoum",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 409,
+    "name_en": "Cairo24",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 410,
+    "name_en": "Elwatan News",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 411,
+    "name_en": "Sada Elbalad",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 412,
+    "name_en": "Argaam",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 413,
+    "name_en": "Zawya",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 414,
+    "name_en": "Mawdoo3",
+    "name_ar": "موضوع",
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 415,
+    "name_en": "Akhbarak",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 416,
+    "name_en": "Hsoub",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 417,
+    "name_en": "Abjjad",
+    "name_ar": "أبجد",
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 418,
+    "name_en": "Kotobna",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 419,
+    "name_en": "Atheer Books",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 420,
+    "name_en": "Al-Fanar Media",
+    "name_ar": null,
+    "category_en": "Arabic and regional media, culture, and publishing",
+    "category_ar": "الإعلام والثقافة والنشر"
+  },
+  {
+    "number": 421,
+    "name_en": "Edraak",
+    "name_ar": "إدراك",
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 422,
+    "name_en": "Rwaq",
+    "name_ar": "رواق",
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 423,
+    "name_en": "Nafham",
+    "name_ar": "نفهم",
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 424,
+    "name_en": "Abwaab",
+    "name_ar": "أبواب",
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 425,
+    "name_en": "Jo Academy",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 426,
+    "name_en": "Almentor",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 427,
+    "name_en": "Madrasa.org",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 428,
+    "name_en": "Noon Academy",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 429,
+    "name_en": "ArabicPod101",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 430,
+    "name_en": "Kaleela",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 431,
+    "name_en": "Lughati",
+    "name_ar": "لغتي",
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 432,
+    "name_en": "Nahla wa Nahil",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 433,
+    "name_en": "Iqraaly",
+    "name_ar": "اقرأ لي",
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 434,
+    "name_en": "Classera",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 435,
+    "name_en": "Alef Education",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 436,
+    "name_en": "Arabits",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 437,
+    "name_en": "Busuu Arabic",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 438,
+    "name_en": "Mondly Arabic",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 439,
+    "name_en": "Lisan",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 440,
+    "name_en": "Little Thinking Minds",
+    "name_ar": null,
+    "category_en": "Arabic and regional education and language",
+    "category_ar": "التعليم واللغة العربية"
+  },
+  {
+    "number": 441,
+    "name_en": "Noon",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 442,
+    "name_en": "Jumia",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 443,
+    "name_en": "OpenSooq",
+    "name_ar": "السوق المفتوح",
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 444,
+    "name_en": "Dubizzle",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 445,
+    "name_en": "Haraj",
+    "name_ar": "حراج",
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 446,
+    "name_en": "Salla",
+    "name_ar": "سلة",
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 447,
+    "name_en": "Zid",
+    "name_ar": "زد",
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 448,
+    "name_en": "Mumzworld",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 449,
+    "name_en": "Namshi",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 450,
+    "name_en": "Ounass",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 451,
+    "name_en": "Sivvi",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 452,
+    "name_en": "Cartlow",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 453,
+    "name_en": "Sharaf DG",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 454,
+    "name_en": "Jarir",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 455,
+    "name_en": "eXtra Stores",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 456,
+    "name_en": "B.TECH",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 457,
+    "name_en": "Property Finder",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 458,
+    "name_en": "Bayut",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 459,
+    "name_en": "Aqarmap",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 460,
+    "name_en": "YallaMotor",
+    "name_ar": null,
+    "category_en": "Arabic and regional shopping, property, and classifieds",
+    "category_ar": "التسوق والعقارات والإعلانات"
+  },
+  {
+    "number": 461,
+    "name_en": "Careem",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 462,
+    "name_en": "Jeeny",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 463,
+    "name_en": "inDrive",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 464,
+    "name_en": "Talabat",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 465,
+    "name_en": "HungerStation",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 466,
+    "name_en": "Jahez",
+    "name_ar": "جاهز",
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 467,
+    "name_en": "Mrsool",
+    "name_ar": "مرسول",
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 468,
+    "name_en": "ToYou",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 469,
+    "name_en": "Keeta",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 470,
+    "name_en": "Elmenus",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 471,
+    "name_en": "Breadfast",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 472,
+    "name_en": "Rabbit",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 473,
+    "name_en": "InstaShop",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 474,
+    "name_en": "Nana",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 475,
+    "name_en": "NowNow",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 476,
+    "name_en": "MaxAB",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 477,
+    "name_en": "Cartona",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 478,
+    "name_en": "Bosta",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 479,
+    "name_en": "Aramex",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 480,
+    "name_en": "SMSA Express",
+    "name_ar": null,
+    "category_en": "Arabic and regional mobility, food, and logistics",
+    "category_ar": "النقل والطعام والخدمات اللوجستية"
+  },
+  {
+    "number": 481,
+    "name_en": "Fawry",
+    "name_ar": "فوري",
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 482,
+    "name_en": "Paymob",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 483,
+    "name_en": "InstaPay Egypt",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 484,
+    "name_en": "Telda",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 485,
+    "name_en": "valU",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 486,
+    "name_en": "Khazna",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 487,
+    "name_en": "Lucky",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 488,
+    "name_en": "Sympl",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 489,
+    "name_en": "Souhoola",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 490,
+    "name_en": "Contact",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 491,
+    "name_en": "PayTabs",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 492,
+    "name_en": "HyperPay",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 493,
+    "name_en": "Tap Payments",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 494,
+    "name_en": "STC Bank",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 495,
+    "name_en": "urpay",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 496,
+    "name_en": "mada",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 497,
+    "name_en": "Absher",
+    "name_ar": "أبشر",
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 498,
+    "name_en": "Nafath",
+    "name_ar": "نفاذ",
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 499,
+    "name_en": "Tawakkalna",
+    "name_ar": "توكلنا",
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 500,
+    "name_en": "UAE PASS",
+    "name_ar": null,
+    "category_en": "Arabic and regional fintech, government, and telecom",
+    "category_ar": "التقنية المالية والحكومة والاتصالات"
+  },
+  {
+    "number": 501,
+    "name_en": "Bank of Palestine",
+    "name_ar": "بنك فلسطين",
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 502,
+    "name_en": "PalPay Wallet",
+    "name_ar": "محفظة بال باي",
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 503,
+    "name_en": "Jawwal Pay",
+    "name_ar": "محفظة جوال",
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 504,
+    "name_en": "Vodafone Cash",
+    "name_ar": "فودافون كاش",
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 505,
+    "name_en": "Arab Bank Arabi Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 506,
+    "name_en": "Bank of Palestine Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 507,
+    "name_en": "Cairo Amman Bank Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 508,
+    "name_en": "Palestine Islamic Bank Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 509,
+    "name_en": "Quds Bank Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 510,
+    "name_en": "The National Bank (TNB) Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 511,
+    "name_en": "Palestine Monetary Authority e-wallet services",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 512,
+    "name_en": "Jawwal Pay Merchant Portal",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 513,
+    "name_en": "PalPay Merchant Services",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 514,
+    "name_en": "Dinarak",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 515,
+    "name_en": "Zain Cash",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 516,
+    "name_en": "Orange Money Jordan",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 517,
+    "name_en": "Orange Cash Egypt",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 518,
+    "name_en": "Etisalat Cash Egypt",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 519,
+    "name_en": "WE Pay",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 520,
+    "name_en": "Banque Misr Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 521,
+    "name_en": "CIB Mobile Banking Egypt",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 522,
+    "name_en": "National Bank of Egypt NBE Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 523,
+    "name_en": "Emirates NBD X",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 524,
+    "name_en": "Mashreq Neo",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 525,
+    "name_en": "Liv. by Emirates NBD",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 526,
+    "name_en": "ADCB Hayyak",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 527,
+    "name_en": "FAB Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 528,
+    "name_en": "Qatar National Bank QNB Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 529,
+    "name_en": "Qatar Islamic Bank QIB Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 530,
+    "name_en": "Al Rajhi Bank App",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 531,
+    "name_en": "SNB Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 532,
+    "name_en": "Riyad Bank Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 533,
+    "name_en": "Bank al Etihad Mobile",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 534,
+    "name_en": "ila Bank",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 535,
+    "name_en": "BenefitPay",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 536,
+    "name_en": "KFHOnline",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 537,
+    "name_en": "Boubyan Bank Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 538,
+    "name_en": "Bank Muscat Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 539,
+    "name_en": "Thawani Pay",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  },
+  {
+    "number": 540,
+    "name_en": "BankDhofar Mobile Banking",
+    "name_ar": null,
+    "category_en": "Additional banking apps and digital wallets",
+    "category_ar": "البنوك والمحافظ الرقمية"
+  }
+]

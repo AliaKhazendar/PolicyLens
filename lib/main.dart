@@ -16,7 +16,7 @@ Future<void> main() async {
   } catch (_) {
     debugPrint('Supabase initialization failed. Using demo mode.');
   }
-  runApp(const PolicyLensApp());
+  runApp(PolicyLensApp(supabaseService: service));
 
   if (const bool.fromEnvironment('SUPABASE_SMOKE_TEST')) {
     if (service == null) {
@@ -39,17 +39,20 @@ Future<void> main() async {
 }
 
 class PolicyLensApp extends StatefulWidget {
-  const PolicyLensApp({super.key});
+  const PolicyLensApp({super.key, this.supabaseService});
+
+  final SupabaseService? supabaseService;
   @override
   State<PolicyLensApp> createState() => _PolicyLensAppState();
 }
 
 class _PolicyLensAppState extends State<PolicyLensApp> {
-  final model = LensViewModel();
+  late final LensViewModel model;
   Timer? timer;
   @override
   void initState() {
     super.initState();
+    model = LensViewModel(supabaseService: widget.supabaseService);
     model.addListener(schedulePreview);
   }
 

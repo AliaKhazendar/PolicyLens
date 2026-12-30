@@ -59,7 +59,7 @@ class HomeScreen extends StatelessWidget {
               : l('Recent Analyses', 'التحليلات الأخيرة'),
         ),
         smallGap,
-        for (final app in [demoApplications[0], demoApplications[3]]) ...[
+        for (final app in m.sampleApplications.take(2)) ...[
           ReportCard(
             name: app.title(m.arabic),
             kind: policyLabel(context, 'privacy'),

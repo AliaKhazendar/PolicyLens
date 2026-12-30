@@ -7,8 +7,10 @@ class ApplicationCard extends StatelessWidget {
     required this.name,
     required this.category,
     this.onTap,
+    this.iconName,
   });
   final String name, category;
+  final String? iconName;
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => Card(
@@ -26,7 +28,7 @@ class ApplicationCard extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            ApplicationIcon(name: name),
+            ApplicationIcon(name: iconName ?? name),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

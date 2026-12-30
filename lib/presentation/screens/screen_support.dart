@@ -10,48 +10,70 @@ const smallGap = SizedBox(height: 8);
 const largeGap = SizedBox(height: 24);
 
 class LensPage extends StatelessWidget {
-  const LensPage({super.key, required this.children, this.back = true});
+  const LensPage({
+    super.key,
+    required this.children,
+    this.back = true,
+    this.itemCount,
+    this.itemBuilder,
+  });
   final List<Widget> children;
   final bool back;
+  final int? itemCount;
+  final IndexedWidgetBuilder? itemBuilder;
   @override
   Widget build(BuildContext context) {
     final m = LensScope.of(context);
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            if (back) ...[
+              IconButton(onPressed: m.back, icon: const BackButtonIcon()),
+              const SizedBox(width: 6),
+            ],
+            const Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: PolicyLensBrand(),
+              ),
+            ),
+            IconButton(
+              onPressed: () => m.language(!m.arabic),
+              icon: const Icon(Icons.language, color: LensColors.navy),
+            ),
+          ],
+        ),
+        const SizedBox(height: 22),
+        ...children,
+      ],
+    );
     return SafeArea(
       bottom: false,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    if (back) ...[
-                      IconButton(
-                        onPressed: m.back,
-                        icon: const BackButtonIcon(),
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                    const Expanded(
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: PolicyLensBrand(),
-                      ),
+          child: itemBuilder != null
+              ? CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                      sliver: SliverToBoxAdapter(child: header),
                     ),
-                    IconButton(
-                      onPressed: () => m.language(!m.arabic),
-                      icon: const Icon(Icons.language, color: LensColors.navy),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+                      sliver: SliverList.builder(
+                        itemCount: itemCount,
+                        itemBuilder: itemBuilder!,
+                      ),
                     ),
                   ],
+                )
+              : SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+                  child: header,
                 ),
-                const SizedBox(height: 22),
-                ...children,
-              ],
-            ),
-          ),
         ),
       ),
     );

@@ -49,6 +49,7 @@ class PolicyLensApp extends StatefulWidget {
 class _PolicyLensAppState extends State<PolicyLensApp> {
   late final LensViewModel model;
   Timer? timer;
+  bool arabic = false;
   @override
   void initState() {
     super.initState();
@@ -57,6 +58,9 @@ class _PolicyLensAppState extends State<PolicyLensApp> {
   }
 
   void schedulePreview() {
+    if (arabic != model.arabic) {
+      setState(() => arabic = model.arabic);
+    }
     if (model.page != 'loading') {
       timer?.cancel();
       timer = null;
@@ -77,17 +81,14 @@ class _PolicyLensAppState extends State<PolicyLensApp> {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: model,
-    builder: (context, _) => MaterialApp(
-      title: 'PolicyLens',
-      debugShowCheckedModeBanner: false,
-      theme: lensTheme(),
-      locale: Locale(model.arabic ? 'ar' : 'en'),
-      supportedLocales: const [Locale('en'), Locale('ar')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: LensScope(model: model, child: const LensShell()),
-    ),
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'PolicyLens',
+    debugShowCheckedModeBanner: false,
+    theme: lensTheme(),
+    locale: Locale(arabic ? 'ar' : 'en'),
+    supportedLocales: const [Locale('en'), Locale('ar')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    home: LensScope(model: model, child: const LensShell()),
   );
 }
 

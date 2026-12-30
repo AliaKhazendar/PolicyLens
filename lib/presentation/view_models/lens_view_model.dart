@@ -5,6 +5,8 @@ import '../../analysis/models.dart';
 import '../../core/theme/design.dart';
 import '../../services/supabase_service.dart';
 
+part 'application_catalog.dart';
+
 class DemoApplication {
   const DemoApplication(this.name, this.category, this.arName, this.arCategory);
   final String name, category, arName, arCategory;
@@ -12,37 +14,33 @@ class DemoApplication {
   String subtitle(bool ar) => ar ? arCategory : category;
 }
 
-const demoApplications = [
-  DemoApplication('Facebook', 'Social Media', 'فيسبوك', 'التواصل الاجتماعي'),
-  DemoApplication('Instagram', 'Social Media', 'إنستغرام', 'التواصل الاجتماعي'),
-  DemoApplication('WhatsApp', 'Communication', 'واتساب', 'التواصل'),
-  DemoApplication('YouTube', 'Entertainment', 'يوتيوب', 'الترفيه'),
-  DemoApplication('TikTok', 'Entertainment', 'تيك توك', 'الترفيه'),
-  DemoApplication('Google', 'Productivity', 'جوجل', 'الإنتاجية'),
-  DemoApplication('Netflix', 'Entertainment', 'نتفليكس', 'الترفيه'),
-];
-
 class LensViewModel extends ChangeNotifier {
   LensViewModel({
     this.supabaseService,
     AnalysisService service = const MockAnalysisService(),
-  }) : _analysis = AnalysisSession(service) {
+  }) : _analysis = AnalysisSession(service),
+       _usesDemoService = service is MockAnalysisService {
     final user = supabaseService?.currentUser;
     if (user != null) {
       guest = false;
       page = 'home';
-      name = (user.userMetadata?['full_name'] as String?) ??
+      name =
+          (user.userMetadata?['full_name'] as String?) ??
           user.email?.split('@').first ??
           'User';
     }
   }
   final SupabaseService? supabaseService;
   final AnalysisSession _analysis;
+  final bool _usesDemoService;
   AnalysisReport get report => _analysis.report;
   AnalysisStatus get status => _analysis.status;
   final _snapshots = <String, AnalysisReport>{};
 
   bool arabic = false, guest = true;
+  bool _guestAccess = false;
+  Iterable<DemoApplication> get sampleApplications =>
+      demoApplications.where((app) => reportExamples.containsKey(app.name));
   String page = 'splash',
       query = '',
       historyQuery = '',
@@ -76,7 +74,8 @@ class LensViewModel extends ChangeNotifier {
       final (previousPage, previousTab) = _stack.removeLast();
       page = previousPage;
       tab = previousTab;
-    } else if (page == 'splash' || page == 'welcome') {
+    } else if (!showNavigation ||
+        (!_guestAccess && supabaseService?.currentUser == null)) {
       return;
     } else {
       page = 'home';
@@ -109,6 +108,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void enter(bool asGuest) {
+    _guestAccess = asGuest;
     guest = asGuest;
     tab = 0;
     page = 'home';
@@ -128,6 +128,40 @@ class LensViewModel extends ChangeNotifier {
     go('source');
   }
 
+  List<(String, String)> get categories {
+    final seen = <String>{};
+    return [
+      (
+        'Finance and banking',
+        arabic ? 'المالية والبنوك' : 'Finance and banking',
+      ),
+      for (final app in demoApplications)
+        if (seen.add(app.category)) (app.category, app.subtitle(arabic)),
+    ];
+  }
+
+  bool isFinanceCategory(String value) => [
+    'bank',
+    'payment',
+    'fintech',
+    'investing',
+    'wallet',
+  ].any((term) => value.toLowerCase().contains(term));
+
+  void enterCustomPolicy() {
+    final label = query.trim();
+    selected = DemoApplication(
+      label.isEmpty ? 'Custom application' : label,
+      'Other',
+      label.isEmpty ? 'تطبيق مخصص' : label,
+      'أخرى',
+    );
+    policy = 'privacy';
+    source = 'url';
+    input = '';
+    go('source');
+  }
+
   void updateQuery(String value) {
     query = value;
     notifyListeners();
@@ -142,8 +176,13 @@ class LensViewModel extends ChangeNotifier {
     final q = query.trim().toLowerCase();
     return (q.isEmpty ||
             app.name.toLowerCase().contains(q) ||
-            app.arName.contains(q)) &&
-        (category.isEmpty || app.category == category);
+            app.arName.toLowerCase().contains(q) ||
+            app.category.toLowerCase().contains(q) ||
+            app.arCategory.contains(q)) &&
+        (category.isEmpty ||
+            app.category == category ||
+            (category == 'Finance and banking' &&
+                isFinanceCategory(app.category)));
   }).toList();
   void setSource(String value) {
     source = value;
@@ -168,6 +207,11 @@ class LensViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    if (_usesDemoService && !reportExamples.containsKey(selected.name)) {
+      error = 'unavailable';
+      notifyListeners();
+      return;
+    }
     _analysis.start(request);
     go('loading');
   }
@@ -188,6 +232,12 @@ class LensViewModel extends ChangeNotifier {
 
   void openSample(DemoApplication app) {
     selected = app;
+    if (!reportExamples.containsKey(app.name)) {
+      selectPolicy('privacy');
+      error = 'unavailable';
+      notifyListeners();
+      return;
+    }
     policy = 'privacy';
     _analysis.show(
       const MockAnalysisService().sample(app.name, PolicyType.privacy),
@@ -211,9 +261,16 @@ class LensViewModel extends ChangeNotifier {
   void openSaved(String key) {
     final snapshot = _snapshots[key];
     if (snapshot == null) return;
-    selected = demoApplications.firstWhere(
-      (app) => app.name == snapshot.application,
-    );
+    selected =
+        demoApplications
+            .where((app) => app.name == snapshot.application)
+            .firstOrNull ??
+        DemoApplication(
+          snapshot.application,
+          'Other',
+          snapshot.application,
+          'أخرى',
+        );
     policy = snapshot.policy.name;
     _analysis.show(snapshot);
     go('saved');
@@ -240,7 +297,9 @@ class LensViewModel extends ChangeNotifier {
   }
 
   Future<void> logout() async {
-    await supabaseService?.signOut();
+    final service = supabaseService;
+    if (service != null) await service.signOut();
+    _guestAccess = false;
     guest = true;
     page = 'welcome';
     tab = 0;

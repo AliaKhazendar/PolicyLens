@@ -18,7 +18,8 @@ class LensViewModel extends ChangeNotifier {
   LensViewModel({
     this.supabaseService,
     AnalysisService service = const MockAnalysisService(),
-  }) : _analysis = AnalysisSession(service) {
+  }) : _analysis = AnalysisSession(service),
+       _usesDemoService = service is MockAnalysisService {
     final user = supabaseService?.currentUser;
     if (user != null) {
       guest = false;
@@ -31,11 +32,15 @@ class LensViewModel extends ChangeNotifier {
   }
   final SupabaseService? supabaseService;
   final AnalysisSession _analysis;
+  final bool _usesDemoService;
   AnalysisReport get report => _analysis.report;
   AnalysisStatus get status => _analysis.status;
   final _snapshots = <String, AnalysisReport>{};
 
   bool arabic = false, guest = true;
+  bool _guestAccess = false;
+  Iterable<DemoApplication> get sampleApplications =>
+      demoApplications.where((app) => reportExamples.containsKey(app.name));
   String page = 'splash',
       query = '',
       historyQuery = '',
@@ -69,7 +74,8 @@ class LensViewModel extends ChangeNotifier {
       final (previousPage, previousTab) = _stack.removeLast();
       page = previousPage;
       tab = previousTab;
-    } else if (page == 'splash' || page == 'welcome') {
+    } else if (!showNavigation ||
+        (!_guestAccess && supabaseService?.currentUser == null)) {
       return;
     } else {
       page = 'home';
@@ -102,6 +108,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void enter(bool asGuest) {
+    _guestAccess = asGuest;
     guest = asGuest;
     tab = 0;
     page = 'home';
@@ -200,6 +207,11 @@ class LensViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    if (_usesDemoService && !reportExamples.containsKey(selected.name)) {
+      error = 'unavailable';
+      notifyListeners();
+      return;
+    }
     _analysis.start(request);
     go('loading');
   }
@@ -220,6 +232,12 @@ class LensViewModel extends ChangeNotifier {
 
   void openSample(DemoApplication app) {
     selected = app;
+    if (!reportExamples.containsKey(app.name)) {
+      selectPolicy('privacy');
+      error = 'unavailable';
+      notifyListeners();
+      return;
+    }
     policy = 'privacy';
     _analysis.show(
       const MockAnalysisService().sample(app.name, PolicyType.privacy),
@@ -279,7 +297,9 @@ class LensViewModel extends ChangeNotifier {
   }
 
   Future<void> logout() async {
-    await supabaseService?.signOut();
+    final service = supabaseService;
+    if (service != null) await service.signOut();
+    _guestAccess = false;
     guest = true;
     page = 'welcome';
     tab = 0;

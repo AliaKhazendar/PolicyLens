@@ -32,11 +32,13 @@ void main() {
     expect((model.page, model.tab), ('home', 0));
   });
 
-  test('Back cannot enter Home from splash or after logout', () {
+  test('Back cannot enter Home from splash or after logout', () async {
     model.back();
     expect(model.page, 'splash');
     model.enter(false);
-    model.logout();
+    await model.logout();
+    model.go('login');
+    model.back();
     model.back();
     expect(model.page, 'welcome');
   });

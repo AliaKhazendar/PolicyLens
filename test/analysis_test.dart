@@ -66,8 +66,17 @@ void main() {
     }
   });
 
-  test('Both policy types and every catalog app have bilingual examples', () {
+  test('Catalog apps only show bilingual reports for curated examples', () {
+    final model = LensViewModel();
+    addTearDown(model.dispose);
+    model.enter(true);
     for (final app in demoApplications) {
+      if (!reportExamples.containsKey(app.name)) {
+        model.openSample(app);
+        expect(model.page, 'source');
+        expect(model.error, 'unavailable');
+        continue;
+      }
       final privacy = mock.sample(app.name, PolicyType.privacy);
       final terms = mock.sample(app.name, PolicyType.terms);
       expect(privacy.summary[1].en, isNot(terms.summary[1].en));
@@ -89,6 +98,26 @@ void main() {
         expect(text.resolve(true), matches(RegExp('[ء-ي]')));
       }
     }
+  });
+
+  testWidgets('Unsupported previews explain availability in both languages', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const PolicyLensApp());
+    final model = tester.widget<LensScope>(find.byType(LensScope)).notifier!;
+    model.enter(true);
+    model.selectApp(
+      demoApplications.firstWhere((a) => !reportExamples.containsKey(a.name)),
+    );
+    model.selectPolicy('terms');
+    model.preview();
+    await tester.pumpAndSettle();
+    expect(model.page, 'source');
+    expect(find.textContaining('No demo report'), findsOneWidget);
+    model.language(true);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('لا يتوفر تقرير تجريبي'), findsOneWidget);
+    expect(model.saved, isEmpty);
   });
 
   test('A delayed older response cannot replace a newer preview', () async {
@@ -139,9 +168,10 @@ void main() {
     final original = model.report;
     model.save();
     model.selectTab(2);
-    model.openSample(demoApplications.last);
+    model.openSample(demoApplications.singleWhere((a) => a.name == 'Instagram'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Illustrative demo data'), findsOneWidget);
+    expect(model.report.application, 'Instagram');
     model.back();
     model.openSaved(model.saved.single);
     model.language(true);

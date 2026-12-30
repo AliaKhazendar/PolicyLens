@@ -77,6 +77,13 @@ class PolicySourceScreen extends StatelessWidget {
           ),
         ),
         largeGap,
+        if (m.error == 'unavailable')
+          Text(
+            l(
+              'No demo report is available for this application.',
+              'لا يتوفر تقرير تجريبي لهذا التطبيق.',
+            ),
+          ),
         if (m.error == 'analysis')
           Text(
             l(

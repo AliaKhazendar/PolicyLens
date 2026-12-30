@@ -3,6 +3,7 @@ import '../../analysis/analysis_session.dart';
 import '../../analysis/mock_analysis_service.dart';
 import '../../analysis/models.dart';
 import '../../core/theme/design.dart';
+import '../../services/supabase_service.dart';
 
 class DemoApplication {
   const DemoApplication(this.name, this.category, this.arName, this.arCategory);
@@ -22,8 +23,20 @@ const demoApplications = [
 ];
 
 class LensViewModel extends ChangeNotifier {
-  LensViewModel({AnalysisService service = const MockAnalysisService()})
-    : _analysis = AnalysisSession(service);
+  LensViewModel({
+    this.supabaseService,
+    AnalysisService service = const MockAnalysisService(),
+  }) : _analysis = AnalysisSession(service) {
+    final user = supabaseService?.currentUser;
+    if (user != null) {
+      guest = false;
+      page = 'home';
+      name = (user.userMetadata?['full_name'] as String?) ??
+          user.email?.split('@').first ??
+          'User';
+    }
+  }
+  final SupabaseService? supabaseService;
   final AnalysisSession _analysis;
   AnalysisReport get report => _analysis.report;
   AnalysisStatus get status => _analysis.status;
@@ -226,7 +239,8 @@ class LensViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void logout() {
+  Future<void> logout() async {
+    await supabaseService?.signOut();
     guest = true;
     page = 'welcome';
     tab = 0;

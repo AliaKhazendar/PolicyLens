@@ -5,6 +5,25 @@ class SupabaseService {
 
   final SupabaseClient _client;
 
+  User? get currentUser => _client.auth.currentUser;
+
+  Future<AuthResponse> signInWithPassword({
+    required String email,
+    required String password,
+  }) => _client.auth.signInWithPassword(email: email, password: password);
+
+  Future<void> signOut() => _client.auth.signOut();
+
+  Future<AuthResponse> signUp({
+    required String email,
+    required String password,
+    required String fullName,
+  }) => _client.auth.signUp(
+    email: email,
+    password: password,
+    data: {'full_name': fullName},
+  );
+
   static Future<SupabaseService?> initialize({
     String url = const String.fromEnvironment('SUPABASE_URL'),
     String key = const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY'),
@@ -16,8 +35,6 @@ class SupabaseService {
       url: origin,
       publishableKey: key,
       debug: false,
-      // Catalog access only. Skip auth session recovery and deep links.
-      accessToken: () async => null,
     );
     return SupabaseService(instance.client);
   }

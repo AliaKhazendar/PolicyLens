@@ -12,8 +12,9 @@ class ReportHeader extends StatelessWidget {
     required this.policy,
     required this.onAction,
     required this.actionLabel,
+    required this.sourceStatus,
   });
-  final String appName, iconName, policy, actionLabel;
+  final String appName, iconName, policy, actionLabel, sourceStatus;
   final VoidCallback onAction;
   @override
   Widget build(BuildContext context) => LensPanel(
@@ -37,10 +38,7 @@ class ReportHeader extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         SourceStatusBadge(
-          label: context.l(
-            'Illustrative sample · not verified',
-            'نموذج توضيحي · غير متحقق منه',
-          ),
+          label: sourceStatus,
         ),
         const SizedBox(height: 16),
         SecondaryButton(

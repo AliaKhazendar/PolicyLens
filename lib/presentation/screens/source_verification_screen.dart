@@ -32,14 +32,7 @@ class SourceVerificationScreen extends StatelessWidget {
               Text(policyLabel(context, m.report.policy.name)),
               gap,
               SourceStatusBadge(
-                label: m.report.isDemo
-                    ? l(
-                        'Illustrative sample · not verified',
-                        'نموذج توضيحي · غير متحقق منه',
-                      )
-                    : m.report.document.verified
-                    ? l('Verified source', 'مصدر متحقق منه')
-                    : l('Source not verified', 'المصدر غير متحقق منه'),
+                label: sourceStatusLabel(context, m.report),
               ),
               gap,
               if (m.report.document.url != null) Text(m.report.document.url!),

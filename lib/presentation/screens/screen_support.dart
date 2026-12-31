@@ -92,3 +92,25 @@ String demoNotice(BuildContext context) => context.l(
   'Illustrative demo data. No submitted policy was analyzed.',
   'بيانات تجريبية توضيحية. لم يتم تحليل أي سياسة مُرسلة.',
 );
+
+String sourceStatusLabel(BuildContext context, AnalysisReport report) {
+  if (report.isDemo) {
+    return context.l(
+      'Illustrative sample · not verified',
+      'نموذج توضيحي · غير متحقق منه',
+    );
+  }
+  if (report.document.verified) {
+    return context.l('Verified source', 'مصدر متحقق منه');
+  }
+  return switch (report.source) {
+    PolicySource.text => context.l(
+      'Submitted text · not independently verified',
+      'نص مُقدّم · غير متحقق منه بشكل مستقل',
+    ),
+    _ => context.l(
+      'Source retrieved · not independently verified',
+      'تم جلب المصدر · غير متحقق منه بشكل مستقل',
+    ),
+  };
+}

@@ -29,6 +29,7 @@ class AnalysisReportScreen extends StatelessWidget {
           appName: m.selected.title(m.arabic),
           iconName: report.application,
           policy: policyLabel(context, report.policy.name),
+          sourceStatus: sourceStatusLabel(context, report),
           actionLabel: m.page == 'saved'
               ? l('Remove save', 'إزالة الحفظ')
               : m.isSaved
@@ -85,10 +86,7 @@ class AnalysisReportScreen extends StatelessWidget {
         SettingsTile(
           icon: Icons.verified_outlined,
           title: l('Source Verification', 'التحقق من المصدر'),
-          subtitle: l(
-            'Illustrative sample · not verified',
-            'نموذج توضيحي · غير متحقق منه',
-          ),
+          subtitle: sourceStatusLabel(context, report),
           onTap: () => m.go('verify'),
         ),
       ],

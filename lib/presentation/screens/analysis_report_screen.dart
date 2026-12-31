@@ -32,11 +32,18 @@ class AnalysisReportScreen extends StatelessWidget {
           sourceStatus: sourceStatusLabel(context, report),
           actionLabel: m.page == 'saved'
               ? l('Remove save', 'إزالة الحفظ')
+              : m.savingReport
+              ? l('Saving…', 'جارٍ الحفظ…')
               : m.isSaved
               ? l('Saved', 'تم الحفظ')
               : l('Save Report', 'حفظ التقرير'),
+          saved: m.isSaved || m.page == 'saved',
           onAction: m.page == 'saved' ? m.removeSaved : m.save,
         ),
+        if (m.error == 'save') ...[
+          gap,
+          Text(l('Could not save this report. Please try again.', 'تعذر حفظ التقرير. حاول مرة أخرى.')),
+        ],
         largeGap,
         if (report.status == 'partial') ...[
           for (final issue in report.issues)

@@ -51,13 +51,24 @@ class MyAnalysesScreen extends StatelessWidget {
           ],
         ),
         largeGap,
-        if (filtered.isEmpty)
+        if (m.loadingSaved)
+          const Center(child: Padding(
+            padding: EdgeInsets.all(24),
+            child: CircularProgressIndicator(),
+          )),
+        if (!m.loadingSaved && m.error == 'history')
+          Text(l('Could not load saved analyses. Check your connection and try again.', 'تعذر تحميل التحليلات المحفوظة. تحقق من الاتصال وحاول مجددًا.')),
+        if (!m.loadingSaved && filtered.isEmpty)
           StateMessage(
             icon: Icons.bookmark_border,
             title: l('No saved analyses yet', 'لا توجد تحليلات محفوظة'),
             message: l(
-              'Analyze a policy or open a sample report, then choose Save Report.',
-              'حلل سياسة أو افتح تقريراً نموذجياً ثم اختر حفظ التقرير.',
+              m.guest
+                  ? 'Sign in to save analyses to your account.'
+                  : 'Analyze a policy, then tap Save Report.',
+              m.guest
+                  ? 'سجّل الدخول لحفظ التحليلات في حسابك.'
+                  : 'حلل سياسة ثم اضغط حفظ التقرير.',
             ),
             action: PrimaryButton(
               label: l('Analyze a Policy', 'تحليل سياسة'),

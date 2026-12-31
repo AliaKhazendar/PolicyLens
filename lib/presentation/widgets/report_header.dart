@@ -13,8 +13,10 @@ class ReportHeader extends StatelessWidget {
     required this.onAction,
     required this.actionLabel,
     required this.sourceStatus,
+    this.saved = false,
   });
   final String appName, iconName, policy, actionLabel, sourceStatus;
+  final bool saved;
   final VoidCallback onAction;
   @override
   Widget build(BuildContext context) => LensPanel(
@@ -43,7 +45,8 @@ class ReportHeader extends StatelessWidget {
         const SizedBox(height: 16),
         SecondaryButton(
           label: actionLabel,
-          icon: Icons.bookmark_outline,
+          icon: saved ? Icons.bookmark : Icons.bookmark_outline,
+          active: saved,
           onPressed: onAction,
         ),
       ],

@@ -41,13 +41,18 @@ class LensViewModel extends ChangeNotifier {
   AnalysisStatus get status => _analysis.status;
   final _snapshots = <String, AnalysisReport>{};
   final savedDates = <String, DateTime>{};
+  bool loadingSaved = false;
+  bool savingReport = false;
   final List<DemoApplication> _applications = [];
   bool loadingApplications = false;
   int get applicationCount => _applications.length;
   String? _openedSavedKey;
   Future<void> loadSaved() async {
     final service = supabaseService;
-    if (service == null || guest) return;
+    if (service == null || guest || loadingSaved) return;
+    loadingSaved = true;
+    error = null;
+    notifyListeners();
     try {
       final rows = await service.savedReports();
       _snapshots.clear();
@@ -60,6 +65,8 @@ class LensViewModel extends ChangeNotifier {
       notifyListeners();
     } catch (_) {
       error = 'history';
+    } finally {
+      loadingSaved = false;
       notifyListeners();
     }
   }
@@ -326,8 +333,12 @@ class LensViewModel extends ChangeNotifier {
       return;
     }
     if (isSaved) return;
+    if (savingReport) return;
     final current = report;
     final key = reportKey;
+    savingReport = true;
+    error = null;
+    notifyListeners();
     try {
       if (current.id == null || supabaseService == null) {
         error = 'save';
@@ -339,8 +350,10 @@ class LensViewModel extends ChangeNotifier {
       savedDates[key] = DateTime.now();
     } catch (_) {
       error = 'save';
+    } finally {
+      savingReport = false;
+      notifyListeners();
     }
-    notifyListeners();
   }
 
   void openSaved(String key) {

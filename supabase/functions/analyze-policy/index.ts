@@ -13,6 +13,21 @@ const messages: Record<string, [string,string]> = {
  INVALID_MODEL_OUTPUT: ["The model response could not be validated.", "تعذر التحقق من استجابة النموذج."],
  RATE_LIMITED: ["The provider request limit was reached.", "تم بلوغ حد الطلبات."]
 };
+function prepareModelSource(source: string): string {
+ const marker = /=== (PRIVACY POLICY|TERMS OF SERVICE) \(([^\n]+)\) ===\n/g;
+ const matches = [...source.matchAll(marker)];
+ if (!matches.length) return source.length <= 60000 ? source : `${source.slice(0, 42000)}\n\n[SELECTED EXCERPTS; MIDDLE TEXT OMITTED]\n\n${source.slice(-18000)}`;
+ const budget = matches.length > 1 ? 30000 : 60000;
+ return matches.map((match, index) => {
+  const start = match.index! + match[0].length;
+  const end = index + 1 < matches.length ? matches[index + 1].index! : source.length;
+  const text = source.slice(start, end).trim();
+  const excerpt = text.length <= budget
+   ? text
+   : `${text.slice(0, Math.floor(budget * 0.7))}\n\n[SELECTED EXCERPTS; MIDDLE TEXT OMITTED]\n\n${text.slice(-Math.floor(budget * 0.3))}`;
+  return `=== ${match[1]} (${match[2]}) ===\n${excerpt}`;
+ }).join("\n\n");
+}
 function failure(code: string) {
  const [message_en,message_ar] = messages[code] ?? messages.ANALYSIS_FAILED;
  return { status:"error", analysis_summary:[], report_sections:[], privacy_concerns:[], policy_evidence:[], decision_guidance:null, issues:[{code,message_en,message_ar}] };
@@ -98,6 +113,8 @@ Deno.serve(async req => {
   doc.retrieved_at = new Date().toISOString();
   if (!source.trim()) throw new Error("EMPTY_POLICY");
   if (source.length > 500000) throw new Error("ANALYSIS_FAILED");
+  const modelSource = prepareModelSource(source);
+  if (modelSource.length < source.length) console.log("policy_model_input_compacted",JSON.stringify({source_characters:source.length,model_characters:modelSource.length}));
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("ANALYSIS_FAILED");
   const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite";
@@ -106,8 +123,8 @@ Deno.serve(async req => {
   try {
    response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
     method:"POST",headers:{"x-goog-api-key":key,"Content-Type":"application/json"},
-    body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:JSON.stringify({application:app,policy_type:type,policy_text:source})}]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema,thinkingConfig:{thinkingLevel:"low"}}}),
-    signal:AbortSignal.timeout(60000)
+    body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:JSON.stringify({application:app,policy_type:type,policy_text:modelSource})}]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema,thinkingConfig:{thinkingLevel:"low"},maxOutputTokens:4096}}),
+    signal:AbortSignal.timeout(35000)
    });
   } catch (e) {
    console.error("policy_generation_failed",JSON.stringify({model,elapsed_ms:Date.now()-generationStarted,error_name:e instanceof Error ? e.name : "unknown"}));

@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import schema from "../_shared/analysis.schema.json" with { type: "json" };
-import { systemPrompt, validateAnalysis } from "../_shared/policy_analysis_contract.ts";
+import { normalizeAnalysisPositions, systemPrompt, validateAnalysis } from "../_shared/policy_analysis_contract.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info" };
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status, headers: { ...cors, "Content-Type": "application/json" } });
@@ -100,7 +100,7 @@ Deno.serve(async req => {
   if (source.length > 500000) throw new Error("ANALYSIS_FAILED");
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("ANALYSIS_FAILED");
-  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash";
+  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite";
   const generationStarted = Date.now();
   let response: Response;
   try {
@@ -110,16 +110,17 @@ Deno.serve(async req => {
     signal:AbortSignal.timeout(60000)
    });
   } catch (e) {
-   console.error("policy_generation_failed",JSON.stringify({elapsed_ms:Date.now()-generationStarted,error_name:e instanceof Error ? e.name : "unknown"}));
+   console.error("policy_generation_failed",JSON.stringify({model,elapsed_ms:Date.now()-generationStarted,error_name:e instanceof Error ? e.name : "unknown"}));
    throw new Error("ANALYSIS_FAILED");
   }
-  console.log("policy_generation_response",JSON.stringify({elapsed_ms:Date.now()-generationStarted,status:response.status}));
+  console.log("policy_generation_response",JSON.stringify({model,elapsed_ms:Date.now()-generationStarted,status:response.status}));
   if (response.status === 429) throw new Error("RATE_LIMITED");
   if (!response.ok) throw new Error("ANALYSIS_FAILED");
   const payload = await response.json();
   let analysis: any;
   try {
    analysis=JSON.parse(payload.candidates[0].content.parts.filter((p:any)=>!p.thought).map((p:any)=>p.text??"").join(""));
+   normalizeAnalysisPositions(analysis);
    validateAnalysis(analysis,source);
   } catch { throw new Error("INVALID_MODEL_OUTPUT"); }
   if (analysis.status === "error") return json(envelope(analysis));

@@ -54,20 +54,10 @@ class HomeScreen extends StatelessWidget {
         ],
         largeGap,
         SectionHeader(
-          title: m.guest
-              ? l('Sample Reports', 'تقارير نموذجية')
-              : l('Recent Analyses', 'التحليلات الأخيرة'),
+          title: l('Explore applications', 'استكشف التطبيقات'),
+          action: l('Explore', 'استكشاف'),
+          onTap: () => m.selectTab(1),
         ),
-        smallGap,
-        for (final app in m.sampleApplications.take(2)) ...[
-          ReportCard(
-            name: app.title(m.arabic),
-            kind: policyLabel(context, 'privacy'),
-            date: l('Sample', 'نموذج'),
-            onTap: () => m.openSample(app),
-          ),
-          smallGap,
-        ],
         if (m.guest)
           TextButton(
             onPressed: () => m.go('signup'),

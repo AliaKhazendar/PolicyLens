@@ -55,7 +55,16 @@ class ConcernClauseDetailsScreen extends StatelessWidget {
         ),
         ExpandableSection(
           title: l('Relevant wording and source', 'النص ذي الصلة والمصدر'),
-          child: Text(concern.evidence.wording.resolve(m.arabic)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (concern.evidence.originalExcerpt.isNotEmpty)
+                Text(concern.evidence.originalExcerpt),
+              if (concern.evidence.sourceLocation.isNotEmpty)
+                Text(concern.evidence.sourceLocation),
+              Text(concern.evidence.wording.resolve(m.arabic)),
+            ],
+          ),
         ),
         gap,
         SecondaryButton(

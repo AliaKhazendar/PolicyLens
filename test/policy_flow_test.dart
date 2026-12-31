@@ -87,7 +87,7 @@ void main() {
     app.selectApp(demoApplications.first);
     app.selectPolicy('privacy');
     await tester.pumpAndSettle();
-    final preview = find.text('Preview analysis');
+    final preview = find.text('Analyze policy');
     await tester.ensureVisible(preview);
     await tester.tap(preview);
     await tester.pump();

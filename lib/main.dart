@@ -5,6 +5,8 @@ import 'presentation/screens/screens.dart';
 import 'presentation/view_models/lens_view_model.dart';
 import 'presentation/widgets/widgets.dart';
 import 'services/supabase_service.dart';
+import 'analysis/supabase_analysis_service.dart';
+import 'analysis/mock_analysis_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,12 +51,24 @@ class PolicyLensApp extends StatefulWidget {
 class _PolicyLensAppState extends State<PolicyLensApp> {
   late final LensViewModel model;
   Timer? timer;
+  Timer? splashTimer;
   bool arabic = false;
   @override
   void initState() {
     super.initState();
-    model = LensViewModel(supabaseService: widget.supabaseService);
+    model = LensViewModel(
+      supabaseService: widget.supabaseService,
+      service: widget.supabaseService == null
+          ? const MockAnalysisService()
+          : SupabaseAnalysisService(widget.supabaseService!.client),
+    );
     model.addListener(schedulePreview);
+    unawaited(model.preloadStartupData().catchError((_) {}));
+    splashTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted && model.page == 'splash') {
+        model.go('onboarding', replace: true);
+      }
+    });
   }
 
   void schedulePreview() {
@@ -75,6 +89,7 @@ class _PolicyLensAppState extends State<PolicyLensApp> {
   @override
   void dispose() {
     timer?.cancel();
+    splashTimer?.cancel();
     model.removeListener(schedulePreview);
     model.dispose();
     super.dispose();

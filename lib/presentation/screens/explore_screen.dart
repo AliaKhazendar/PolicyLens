@@ -104,11 +104,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
             icon: Icons.search_off,
             title: l('No applications found', 'لم يتم العثور على تطبيقات'),
             message: l(
-              'Try a shorter name or paste a policy URL.',
-              'جرّب اسماً أقصر أو الصق رابط السياسة.',
+              'Try a shorter application name.',
+              'جرّب اسماً أقصر للتطبيق.',
             ),
             action: SecondaryButton(
-              label: l('Paste policy URL', 'الصق رابط السياسة'),
+              label: l('Analyze custom app', 'تحليل تطبيق آخر'),
               onPressed: m.enterCustomPolicy,
             ),
           ),

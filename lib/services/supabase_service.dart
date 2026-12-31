@@ -1,9 +1,13 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../analysis/models.dart';
+import '../analysis/supabase_analysis_service.dart';
 
 class SupabaseService {
   const SupabaseService(this._client);
 
   final SupabaseClient _client;
+
+  SupabaseClient get client => _client;
 
   User? get currentUser => _client.auth.currentUser;
 
@@ -23,6 +27,77 @@ class SupabaseService {
     password: password,
     data: {'full_name': fullName},
   );
+
+  Future<String?> policyUrlFor(String application, PolicyType policy) async {
+    final column = policy == PolicyType.privacy ? 'privacy_policy_url' : 'terms_url';
+    final row = await _client.from('applications').select(column)
+        .ilike('name_en', application).maybeSingle();
+    final value = row?[column];
+    return value is String && value.trim().isNotEmpty ? value.trim() : null;
+  }
+
+  Future<void> saveReport(String id) async {
+    await _client.from('saved_reports').insert({'analysis_id': id});
+  }
+
+  Future<void> removeReport(String id) async {
+    await _client.from('saved_reports').delete().eq('analysis_id', id);
+  }
+
+  Future<List<(AnalysisReport, DateTime)>> savedReports() async {
+    final rows = await _client
+        .from('saved_reports')
+        .select(
+          'saved_at,analyses(*,applications(name_en),analysis_summary(*),report_sections(*),privacy_concerns(*),policy_evidence(*),decision_guidance(*),analysis_issues(*))',
+        )
+        .order('saved_at', ascending: false);
+    return [
+      for (final row in rows)
+        if (row['analyses'] != null)
+          _decodeSaved(
+            Map<String, dynamic>.from(row),
+            Map<String, dynamic>.from(row['analyses'] as Map),
+          ),
+    ];
+  }
+
+  (AnalysisReport, DateTime) _decodeSaved(
+    Map<String, dynamic> row,
+    Map<String, dynamic> a,
+  ) {
+    List<dynamic> ordered(String key) =>
+        (List<dynamic>.from(a[key] as List))..sort(
+          (x, y) => ((x['position'] ?? x['concern_position']) as int).compareTo(
+            (y['position'] ?? y['concern_position']) as int,
+          ),
+        );
+    final guidance = a['decision_guidance'];
+    final report = SupabaseAnalysisService.decodeReport({
+      'id': a['id'],
+      'application': a['applications']['name_en'],
+      'policy_type': a['policy_type'],
+      'source_document': {
+        'source_type': a['source_type'],
+        'url': a['source_url'],
+        'verified': a['verified'],
+        'version': a['document_version'],
+        'published_at': a['published_at'],
+        'retrieved_at': a['retrieved_at'],
+      },
+      'analysis': {
+        'status': a['status'] == 'complete' ? 'success' : 'partial',
+        'analysis_summary': ordered('analysis_summary'),
+        'report_sections': ordered('report_sections'),
+        'privacy_concerns': ordered('privacy_concerns'),
+        'policy_evidence': ordered('policy_evidence'),
+        'issues': ordered('analysis_issues'),
+        'decision_guidance': guidance is List
+            ? (guidance.isEmpty ? null : guidance.first)
+            : guidance,
+      },
+    });
+    return (report, DateTime.parse(row['saved_at'] as String));
+  }
 
   static Future<SupabaseService?> initialize({
     String url = const String.fromEnvironment('SUPABASE_URL'),

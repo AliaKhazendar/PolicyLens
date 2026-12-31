@@ -1,5 +1,11 @@
 # PolicyLens database · Phase 3A
 
+## Subsequent contract fields
+
+Apply the migrations in timestamp order. [The contract fields migration](../supabase/migrations/20261231001100_analysis_contract_fields.sql) adds nullable `analyses.document_version`, `published_at` (date), and `retrieved_at` (timestamp with time zone). It adds `analysis_issues` with `analysis_id`, zero-based `position`, `code`, `message_en`, and `message_ar`. Finished partial reports use status `partial` and can be saved. Response `success` maps to `complete`, `partial` to `partial`, and `error` to `failed`. The store-link migration also adds `store` as a requested source.
+
+The original Phase 3A notes below describe the initial migration. See [the analysis contract](POLICY_ANALYSIS_CONTRACT.md) for the current response mapping.
+
 One authenticated request creates one new `analyses` UUID, even when the user, application, policy and URL repeat. Only catalog metadata is shared. Never upsert by application, URL or content hash. Use the UUID to reopen a saved snapshot. Removing a bookmark preserves history.
 
 ## Model mapping and assumptions
@@ -46,7 +52,7 @@ All fields are required unless marked optional. IDs are UUIDs. Times are `timest
 
 | Other analyses columns | Meaning |
 |---|---|
-| policy_type | Text privacy or terms. |
+| policy_type | Text privacy, terms, or both for a combined report. |
 | requested_source, source_type | Text sample, url or text for requested and effective modes respectively. |
 | source_url | Optional text for effective URL sources only. |
 | status | Text preparing (default), reviewing, opening, complete or failed. |

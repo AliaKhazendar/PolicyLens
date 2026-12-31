@@ -17,9 +17,15 @@ class AnalysisSession {
     _result = null;
     try {
       final result = await _service.analyze(request);
-      if (generation == _generation) _result = result;
+      if (generation == _generation) {
+        _result = result;
+        status = AnalysisStatus.complete;
+      }
     } catch (_) {
-      if (generation == _generation) status = AnalysisStatus.failed;
+      if (generation == _generation) {
+        status = AnalysisStatus.failed;
+        rethrow;
+      }
     }
   }
 

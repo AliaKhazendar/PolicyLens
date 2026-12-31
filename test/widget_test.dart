@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:policylens/main.dart';
 import 'package:policylens/presentation/view_models/lens_view_model.dart';
+import 'package:policylens/analysis/models.dart';
 import 'package:policylens/services/supabase_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class _TestSupabaseService implements SupabaseService {
+class _TestSupabaseService extends Fake implements SupabaseService {
   @override
   User? currentUser;
 

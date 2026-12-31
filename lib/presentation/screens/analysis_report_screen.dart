@@ -37,6 +37,11 @@ class AnalysisReportScreen extends StatelessWidget {
           onAction: m.page == 'saved' ? m.removeSaved : m.save,
         ),
         largeGap,
+        if (report.status == 'partial') ...[
+          for (final issue in report.issues)
+            Text(issue.message.resolve(m.arabic)),
+          gap,
+        ],
         QuickSummaryCard(
           lines: [for (final line in report.summary) line.resolve(m.arabic)],
         ),
@@ -49,7 +54,9 @@ class AnalysisReportScreen extends StatelessWidget {
           ),
         largeGap,
         SectionHeader(
-          title: l('Important Privacy Concerns', 'مخاوف الخصوصية المهمة'),
+          title: report.policy.name == 'both'
+              ? l('Key Policy Findings', 'أهم نتائج السياسات')
+              : l('Important Privacy Concerns', 'مخاوف الخصوصية المهمة'),
         ),
         smallGap,
         Text(
@@ -70,7 +77,7 @@ class AnalysisReportScreen extends StatelessWidget {
         gap,
         HelpMeDecideCard(
           message: report.guidance.message.resolve(m.arabic),
-          onReview: () => m.openConcern(0),
+          onReview: report.concerns.isEmpty ? m.back : () => m.openConcern(0),
           onContinue: m.back,
           onExit: () => m.selectTab(1),
         ),

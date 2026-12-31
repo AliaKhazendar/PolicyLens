@@ -17,15 +17,26 @@ class AnalysisLoadingScreen extends StatelessWidget {
         ),
         largeGap,
         Text(
-          l('Preparing your preview', 'جارٍ تحضير المعاينة'),
+          l(
+            m.status == AnalysisStatus.complete
+                ? 'Analysis ready'
+                : 'Analyzing policy',
+            m.status == AnalysisStatus.complete
+                ? 'التحليل جاهز'
+                : 'جارٍ تحليل السياسة',
+          ),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         smallGap,
         Text(
           l(
-            'Simulated analysis · no network request is running.',
-            'تحليل تجريبي · لا يوجد طلب شبكة.',
+            m.supabaseService == null
+                ? 'Illustrative sample analysis.'
+                : 'Retrieving and analyzing the selected policy.',
+            m.supabaseService == null
+                ? 'تحليل توضيحي تجريبي.'
+                : 'جارٍ جلب السياسة المحددة وتحليلها.',
           ),
           textAlign: TextAlign.center,
         ),

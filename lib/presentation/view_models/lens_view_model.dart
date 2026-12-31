@@ -1,6 +1,7 @@
 import '../../analysis/analysis_service.dart';
 import '../../analysis/analysis_session.dart';
 import '../../analysis/mock_analysis_service.dart';
+import '../../analysis/supabase_analysis_service.dart';
 import '../../analysis/models.dart';
 import '../../core/theme/design.dart';
 import '../../services/supabase_service.dart';
@@ -18,7 +19,8 @@ class LensViewModel extends ChangeNotifier {
   LensViewModel({
     this.supabaseService,
     AnalysisService service = const MockAnalysisService(),
-  }) : _analysis = AnalysisSession(service),
+  }) : _analysisService = service,
+       _analysis = AnalysisSession(service),
        _usesDemoService = service is MockAnalysisService {
     final user = supabaseService?.currentUser;
     if (user != null) {
@@ -31,11 +33,30 @@ class LensViewModel extends ChangeNotifier {
     }
   }
   final SupabaseService? supabaseService;
+  final AnalysisService _analysisService;
   final AnalysisSession _analysis;
   final bool _usesDemoService;
   AnalysisReport get report => _analysis.report;
   AnalysisStatus get status => _analysis.status;
   final _snapshots = <String, AnalysisReport>{};
+  final savedDates = <String, DateTime>{};
+  String? _openedSavedKey;
+  Future<void> loadSaved() async {
+    final service = supabaseService;
+    if (service == null || guest) return;
+    try {
+      final rows = await service.savedReports();
+      for (final (report, date) in rows) {
+        final key = '${report.application}:${report.policy.name}';
+        _snapshots[key] = report;
+        savedDates[key] = date;
+      }
+      notifyListeners();
+    } catch (_) {
+      error = 'history';
+      notifyListeners();
+    }
+  }
 
   bool arabic = false, guest = true;
   bool _guestAccess = false;
@@ -46,11 +67,16 @@ class LensViewModel extends ChangeNotifier {
       historyQuery = '',
       category = '',
       historyFilter = '';
-  String policy = 'privacy', source = 'sample', input = '', name = 'Samira';
+  String policy = 'privacy', source = 'automatic', input = '', name = 'Samira';
   String? error;
   DemoApplication selected = demoApplications.first;
   int tab = 0, concern = 0;
   final List<(String, int)> _stack = [];
+
+  Future<void> preloadStartupData() async {
+    final service = _analysisService;
+    if (service is SupabaseAnalysisService) await service.preloadPolicies();
+  }
   List<String> get saved => _snapshots.keys.toList(growable: false);
   bool get showNavigation => ![
     'splash',
@@ -86,6 +112,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void selectTab(int index) {
+    if (index == 2 && !guest) loadSaved();
     if (index == 2 && guest) {
       go('guestPrompt');
       return;
@@ -123,7 +150,7 @@ class LensViewModel extends ChangeNotifier {
 
   void selectPolicy(String value) {
     policy = value;
-    source = 'sample';
+    source = 'automatic';
     input = '';
     go('source');
   }
@@ -157,7 +184,7 @@ class LensViewModel extends ChangeNotifier {
       'أخرى',
     );
     policy = 'privacy';
-    source = 'url';
+    source = 'automatic';
     input = '';
     go('source');
   }
@@ -207,13 +234,26 @@ class LensViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (_usesDemoService && !reportExamples.containsKey(selected.name)) {
-      error = 'unavailable';
+    if (_usesDemoService) {
+      error = 'analysis';
       notifyListeners();
       return;
     }
-    _analysis.start(request);
     go('loading');
+    _analysis.start(request).then((_) {
+      if (page == 'loading') advance();
+    }).onError((failure, stack) {
+      if (page != 'loading') return;
+      page = 'source';
+      if (failure is MissingPolicyTextException) {
+        source = 'text';
+        input = '';
+        error = 'text';
+      } else {
+        error = 'analysis';
+      }
+      notifyListeners();
+    });
   }
 
   void advance() {
@@ -247,18 +287,28 @@ class LensViewModel extends ChangeNotifier {
 
   String get reportKey => '${selected.name}:$policy';
   bool get isSaved => _snapshots.containsKey(reportKey);
-  void save() {
+  Future<void> save() async {
     if (guest) {
       go('guestPrompt');
       return;
     }
-    if (!isSaved) {
-      _snapshots[reportKey] = report;
+    if (isSaved) return;
+    final current = report;
+    final key = reportKey;
+    try {
+      if (current.id != null && supabaseService != null) {
+        await supabaseService!.saveReport(current.id!);
+      }
+      _snapshots[key] = current;
+      savedDates[key] = DateTime.now();
+    } catch (_) {
+      error = 'save';
     }
     notifyListeners();
   }
 
   void openSaved(String key) {
+    _openedSavedKey = key;
     final snapshot = _snapshots[key];
     if (snapshot == null) return;
     selected =
@@ -276,9 +326,21 @@ class LensViewModel extends ChangeNotifier {
     go('saved');
   }
 
-  void removeSaved() {
-    _snapshots.remove(reportKey);
-    back();
+  Future<void> removeSaved() async {
+    final key = _openedSavedKey ?? reportKey;
+    final id = _snapshots[key]?.id;
+    try {
+      if (id != null && supabaseService != null) {
+        await supabaseService!.removeReport(id);
+      }
+      _snapshots.remove(key);
+      savedDates.remove(key);
+      _openedSavedKey = null;
+      back();
+    } catch (_) {
+      error = 'save';
+      notifyListeners();
+    }
   }
 
   void openConcern(int index) {
@@ -304,6 +366,7 @@ class LensViewModel extends ChangeNotifier {
     page = 'welcome';
     tab = 0;
     _snapshots.clear();
+    savedDates.clear();
     _stack.clear();
     notifyListeners();
   }

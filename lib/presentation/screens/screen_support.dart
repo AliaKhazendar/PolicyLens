@@ -2,6 +2,7 @@ import '../../core/theme/design.dart';
 import '../widgets/widgets.dart';
 import '../view_models/lens_view_model.dart';
 export '../../core/theme/design.dart';
+export '../../analysis/models.dart';
 export '../widgets/widgets.dart';
 export '../view_models/lens_view_model.dart';
 
@@ -80,9 +81,12 @@ class LensPage extends StatelessWidget {
   }
 }
 
-String policyLabel(BuildContext c, String kind) => kind == 'privacy'
-    ? c.l('Privacy Policy', 'سياسة الخصوصية')
-    : c.l('Terms of Service', 'شروط الخدمة');
+String policyLabel(BuildContext c, String kind) => switch (kind) {
+  'privacy' => c.l('Privacy Policy', 'سياسة الخصوصية'),
+  'terms' => c.l('Terms of Service', 'شروط الخدمة'),
+  'both' => c.l('Privacy Policy and Terms', 'سياسة الخصوصية والشروط'),
+  _ => c.l('Policy', 'السياسة'),
+};
 
 String demoNotice(BuildContext context) => context.l(
   'Illustrative demo data. No submitted policy was analyzed.',

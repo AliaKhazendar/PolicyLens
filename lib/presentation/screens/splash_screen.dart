@@ -23,10 +23,6 @@ class SplashScreen extends StatelessWidget {
           ),
         ),
         largeGap,
-        PrimaryButton(
-          label: l('Get Started', 'ابدأ الآن'),
-          onPressed: () => m.go('onboarding'),
-        ),
       ],
     );
   }

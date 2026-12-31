@@ -32,25 +32,30 @@ class SourceVerificationScreen extends StatelessWidget {
               Text(policyLabel(context, m.report.policy.name)),
               gap,
               SourceStatusBadge(
-                label: l(
-                  'Illustrative sample · not verified',
-                  'نموذج توضيحي · غير متحقق منه',
-                ),
+                label: m.report.isDemo
+                    ? l(
+                        'Illustrative sample · not verified',
+                        'نموذج توضيحي · غير متحقق منه',
+                      )
+                    : m.report.document.verified
+                    ? l('Verified source', 'مصدر متحقق منه')
+                    : l('Source not verified', 'المصدر غير متحقق منه'),
               ),
               gap,
-              Text(
-                l(
-                  'Policy version and publication date: not confirmed.',
-                  'إصدار السياسة وتاريخ النشر: غير مؤكدين.',
+              if (m.report.document.url != null) Text(m.report.document.url!),
+              if (m.report.document.version != null)
+                Text(m.report.document.version!),
+              if (m.report.document.publishedAt != null)
+                Text(m.report.document.publishedAt!.toIso8601String()),
+              if (m.report.document.retrievedAt != null)
+                Text(m.report.document.retrievedAt!.toIso8601String()),
+              if (m.report.isDemo)
+                Text(
+                  l(
+                    'Illustrative wording is not an official quotation.',
+                    'النص التوضيحي ليس اقتباساً رسمياً.',
+                  ),
                 ),
-              ),
-              gap,
-              Text(
-                l(
-                  'The demo does not fetch or verify sources. Illustrative wording is not an official quotation.',
-                  'لا تجلب المعاينة المصادر أو تتحقق منها. النص التوضيحي ليس اقتباساً رسمياً.',
-                ),
-              ),
             ],
           ),
         ),

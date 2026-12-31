@@ -1,0 +1,224 @@
+{
+  "title": "PolicyLensAnalysis",
+  "description": "Model output only. Source provenance and verification are assigned by the backend.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "error"
+      ]
+    },
+    "analysis_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer"
+          },
+          "body_en": {
+            "type": "string"
+          },
+          "body_ar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "body_en",
+          "body_ar"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "report_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer"
+          },
+          "title_en": {
+            "type": "string"
+          },
+          "title_ar": {
+            "type": "string"
+          },
+          "body_en": {
+            "type": "string"
+          },
+          "body_ar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "title_en",
+          "title_ar",
+          "body_en",
+          "body_ar"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "privacy_concerns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer"
+          },
+          "priority": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "title_en": {
+            "type": "string"
+          },
+          "title_ar": {
+            "type": "string"
+          },
+          "explanation_en": {
+            "type": "string"
+          },
+          "explanation_ar": {
+            "type": "string"
+          },
+          "example_en": {
+            "type": "string"
+          },
+          "example_ar": {
+            "type": "string"
+          },
+          "precaution_en": {
+            "type": "string"
+          },
+          "precaution_ar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "position",
+          "priority",
+          "title_en",
+          "title_ar",
+          "explanation_en",
+          "explanation_ar",
+          "example_en",
+          "example_ar",
+          "precaution_en",
+          "precaution_ar"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "policy_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "concern_position": {
+            "type": "integer"
+          },
+          "original_excerpt": {
+            "type": "string"
+          },
+          "source_location": {
+            "type": "string"
+          },
+          "wording_en": {
+            "type": "string"
+          },
+          "wording_ar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "concern_position",
+          "original_excerpt",
+          "source_location",
+          "wording_en",
+          "wording_ar"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decision_guidance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "message_en": {
+              "type": "string"
+            },
+            "message_ar": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message_en",
+            "message_ar"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_SOURCE",
+              "POLICY_NOT_FOUND",
+              "SOURCE_UNRELATED",
+              "FETCH_FAILED",
+              "EMPTY_POLICY",
+              "INSUFFICIENT_POLICY",
+              "ANALYSIS_FAILED",
+              "INVALID_MODEL_OUTPUT",
+              "RATE_LIMITED"
+            ]
+          },
+          "message_en": {
+            "type": "string"
+          },
+          "message_ar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message_en",
+          "message_ar"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "status",
+    "analysis_summary",
+    "report_sections",
+    "privacy_concerns",
+    "policy_evidence",
+    "decision_guidance",
+    "issues"
+  ],
+  "additionalProperties": false
+}

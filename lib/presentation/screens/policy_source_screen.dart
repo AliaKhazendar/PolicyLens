@@ -9,10 +9,10 @@ class PolicySourceScreen extends StatelessWidget {
     return LensPage(
       children: [
         ScreenHeader(
-          title: l('Choose a policy source', 'اختر مصدر السياسة'),
+          title: l('Analyze policy documents', 'حلّل وثائق السياسة'),
           subtitle: l(
-            'Use a ready-made sample or provide your own source.',
-            'استخدم نموذجاً جاهزاً أو قدم مصدرك الخاص.',
+            'We will use all policy links saved for this app. If none exist, paste the policy text.',
+            'سنستخدم كل روابط السياسات المحفوظة لهذا التطبيق. إذا لم يوجد أي رابط، الصق نص السياسة.',
           ),
         ),
         gap,
@@ -37,22 +37,14 @@ class PolicySourceScreen extends StatelessWidget {
           ),
         ),
         largeGap,
-        SourceModeSelector(
-          index: ['sample', 'url', 'text'].indexOf(m.source),
-          onSelected: (i) => m.setSource(['sample', 'url', 'text'][i]),
-        ),
-        if (m.source != 'sample') ...[
+        if (m.source == 'text') ...[
           gap,
           LensTextField(
-            key: ValueKey(m.source),
-            label: m.source == 'url'
-                ? l('Policy address', 'عنوان السياسة')
-                : l('Policy text', 'نص السياسة'),
-            maxLines: m.source == 'text' ? 6 : 1,
+            key: const ValueKey('fallback-policy-text'),
+            label: l('Paste the privacy policy and terms because no saved links were found', 'الصق سياسة الخصوصية والشروط لعدم وجود روابط محفوظة'),
+            maxLines: 7,
             onChanged: m.setInput,
-            error: m.error != m.source
-                ? null
-                : l('Enter a valid value.', 'أدخل قيمة صحيحة.'),
+            error: m.error == 'text' ? l('Paste the policy text.', 'الصق نص السياسة.') : null,
           ),
         ],
         gap,
@@ -68,31 +60,29 @@ class PolicySourceScreen extends StatelessWidget {
               SourceStatusBadge(label: l('Not verified', 'غير متحقق منه')),
               smallGap,
               Text(
-                l(
-                  'This preview uses local demo content. Links are not retrieved and sample wording is illustrative.',
-                  'تستخدم المعاينة محتوى تجريبياً محلياً. لا يتم جلب الروابط والنصوص النموذجية توضيحية.',
-                ),
+                m.supabaseService == null
+                    ? l(
+                        'Analysis is unavailable right now. Please try again later.',
+                        'التحليل غير متاح حالياً. حاول مرة أخرى لاحقاً.',
+                      )
+                    : l(
+                        'We will analyze the selected policy and show you the results here.',
+                        'سنحلّل السياسة المحددة ونعرض لك النتائج هنا.',
+                      ),
               ),
             ],
           ),
         ),
         largeGap,
-        if (m.error == 'unavailable')
-          Text(
-            l(
-              'No demo report is available for this application.',
-              'لا يتوفر تقرير تجريبي لهذا التطبيق.',
-            ),
-          ),
         if (m.error == 'analysis')
           Text(
             l(
-              'Could not prepare the preview. Try again.',
-              'تعذر تحضير المعاينة. حاول مرة أخرى.',
+              'Analysis failed. Check the connection and try again.',
+              'تعذر التحليل. تحقق من الاتصال وحاول مجدداً.',
             ),
           ),
         PrimaryButton(
-          label: l('Preview analysis', 'معاينة التحليل'),
+          label: l('Analyze both documents', 'حلّل الوثيقتين معاً'),
           onPressed: m.preview,
         ),
       ],

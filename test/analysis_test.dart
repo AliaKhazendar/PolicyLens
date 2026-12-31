@@ -35,6 +35,41 @@ void main() {
     expect(request(PolicySource.text, 'Terms').isValid, isTrue);
     expect(request(PolicySource.url, 'https://.example.com').isValid, isFalse);
     expect(request(PolicySource.url, 'https://example.com').isValid, isTrue);
+    expect(
+      request(
+        PolicySource.store,
+        'https://apps.apple.com/us/app/example/id123456789',
+      ).isValid,
+      isTrue,
+    );
+    expect(
+      request(
+        PolicySource.store,
+        'https://play.google.com/store/apps/details?id=com.example.app',
+      ).isValid,
+      isTrue,
+    );
+    expect(
+      request(
+        PolicySource.store,
+        'https://play.google.com/store/apps/details',
+      ).isValid,
+      isFalse,
+    );
+    expect(
+      request(
+        PolicySource.store,
+        'https://example.com/store/apps/details?id=com.example.app',
+      ).isValid,
+      isFalse,
+    );
+    expect(
+      request(
+        PolicySource.store,
+        'https://apps.apple.com/us/app/example',
+      ).isValid,
+      isFalse,
+    );
   });
 
   test('Invalid input never produces a fallback sample', () async {
@@ -53,6 +88,10 @@ void main() {
     for (final input in [
       request(PolicySource.url, 'https://example.com/private'),
       request(PolicySource.text, 'Unique submitted policy text'),
+      request(
+        PolicySource.store,
+        'https://play.google.com/store/apps/details?id=com.example.app',
+      ),
     ]) {
       final report = await mock.analyze(input);
       expect(report.isDemo, isTrue);
@@ -137,6 +176,16 @@ void main() {
     expect(session.report, same(current));
   });
 
+  test('Analysis session completes as soon as a response arrives', () async {
+    final service = PendingService();
+    final session = AnalysisSession(service);
+    final pending = session.start(request(PolicySource.text, 'Policy text'));
+    service.requests.single.complete(mock.sample('Facebook', PolicyType.privacy));
+    await pending;
+    expect(session.status, AnalysisStatus.complete);
+    expect(session.report.application, 'Facebook');
+  });
+
   test('Service failure returns to source without showing a report', () async {
     final service = PendingService();
     final model = LensViewModel(service: service);
@@ -168,7 +217,9 @@ void main() {
     final original = model.report;
     model.save();
     model.selectTab(2);
-    model.openSample(demoApplications.singleWhere((a) => a.name == 'Instagram'));
+    model.openSample(
+      demoApplications.singleWhere((a) => a.name == 'Instagram'),
+    );
     await tester.pumpAndSettle();
     expect(find.textContaining('Illustrative demo data'), findsOneWidget);
     expect(model.report.application, 'Instagram');

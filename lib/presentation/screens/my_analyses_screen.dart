@@ -37,6 +37,7 @@ class MyAnalysesScreen extends StatelessWidget {
               ('', l('All reports', 'كل التقارير')),
               ('privacy', policyLabel(context, 'privacy')),
               ('terms', policyLabel(context, 'terms')),
+              ('both', policyLabel(context, 'both')),
             ])
               CategoryChip(
                 label: item.$2,

@@ -26,38 +26,30 @@ class ApplicationDetailsScreen extends StatelessWidget {
         largeGap,
         SectionHeader(title: l('Policy documents', 'وثائق السياسة')),
         smallGap,
-        for (final kind in ['privacy', 'terms']) ...[
-          LensPanel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  policyLabel(context, kind),
-                  style: Theme.of(context).textTheme.titleLarge,
+        LensPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                policyLabel(context, 'both'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              smallGap,
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SourceStatusBadge(
+                  label: l('Available policy links will be checked automatically', 'سيتم البحث تلقائياً عن روابط السياسات المتوفرة'),
                 ),
-                smallGap,
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SourceStatusBadge(
-                    label: l('Source not verified', 'المصدر غير متحقق منه'),
-                  ),
-                ),
-                gap,
-                SecondaryButton(
-                  label: l('Analyze ', 'تحليل ') + policyLabel(context, kind),
-                  onPressed: () => m.selectPolicy(kind),
-                ),
-              ],
-            ),
-          ),
-          gap,
-        ],
-        Text(
-          l(
-            'Sample reports are illustrative and may differ from current policies.',
-            'التقارير النموذجية توضيحية وقد تختلف عن السياسات الحالية.',
+              ),
+              gap,
+              SecondaryButton(
+                label: l('Analyze both documents', 'حلّل الوثيقتين معاً'),
+                onPressed: () => m.selectPolicy('both'),
+              ),
+            ],
           ),
         ),
+
       ],
     );
   }

@@ -1,3 +1,4 @@
+import '../../analysis/models.dart';
 import '../../core/theme/design.dart';
 import '../widgets/widgets.dart';
 import '../view_models/lens_view_model.dart';

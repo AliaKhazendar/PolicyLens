@@ -1,0 +1,9 @@
+{
+  "name": "PolicyLens",
+  "short_name": "PolicyLens",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
+  "description": "Understand privacy policies and terms of service with PolicyLens."
+}

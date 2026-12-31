@@ -97,8 +97,8 @@ String demoNotice(BuildContext context) => context.l(
 String sourceStatusLabel(BuildContext context, AnalysisReport report) {
   if (report.isDemo) {
     return context.l(
-      'Illustrative sample · not verified',
-      'نموذج توضيحي · غير متحقق منه',
+      'Illustrative demo data',
+      'بيانات تجريبية توضيحية',
     );
   }
   if (report.document.verified) {
@@ -106,12 +106,12 @@ String sourceStatusLabel(BuildContext context, AnalysisReport report) {
   }
   return switch (report.source) {
     PolicySource.text => context.l(
-      'Submitted text · not independently verified',
-      'نص مُقدّم · غير متحقق منه بشكل مستقل',
+      'User-provided policy text',
+      'نص سياسة مقدّم من المستخدم',
     ),
     _ => context.l(
-      'Source retrieved · not independently verified',
-      'تم جلب المصدر · غير متحقق منه بشكل مستقل',
+      'Policy links retrieved',
+      'تم جلب روابط السياسة',
     ),
   };
 }

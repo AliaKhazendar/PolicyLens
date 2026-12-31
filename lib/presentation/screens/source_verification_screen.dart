@@ -15,8 +15,8 @@ class SourceVerificationScreen extends StatelessWidget {
         ScreenHeader(
           title: l('Source Verification', 'التحقق من المصدر'),
           subtitle: l(
-            'See which document the report uses and what has not been verified.',
-            'اطلع على المستند المستخدم وما لم يتم التحقق منه.',
+            'See the policy links and when they were retrieved.',
+            'اطلع على روابط السياسة ووقت جلبها.',
           ),
         ),
         gap,

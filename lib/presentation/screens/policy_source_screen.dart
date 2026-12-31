@@ -57,8 +57,6 @@ class PolicySourceScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               smallGap,
-              SourceStatusBadge(label: l('Not verified', 'غير متحقق منه')),
-              smallGap,
               Text(
                 m.supabaseService == null
                     ? l(

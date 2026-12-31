@@ -135,6 +135,12 @@ class SupabaseService {
   /// An empty result still confirms that the REST endpoint responded.
   Future<bool> checkCatalog() async => (await readCatalog()).isNotEmpty;
 
+  Future<List<Map<String, dynamic>>> readApplications() => _client
+      .from('applications')
+      .select('name_en,name_ar,category_en,category_ar')
+      .order('name_en', ascending: true)
+      .timeout(const Duration(seconds: 10));
+
   Future<List<Map<String, dynamic>>> readCatalog() => _client
       .from('applications')
       .select('id,name_en')

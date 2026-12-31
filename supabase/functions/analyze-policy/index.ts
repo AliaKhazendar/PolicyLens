@@ -20,7 +20,7 @@ function failure(code: string) {
 async function tavily(path: string, body: unknown) {
  const key = Deno.env.get("TAVILY_API_KEY");
  if (!key) throw new Error("FETCH_FAILED");
- const r = await fetch("https://api.tavily.com/"+path, {method:"POST", headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(body), signal:AbortSignal.timeout(45000)});
+ const r = await fetch("https://api.tavily.com/"+path, {method:"POST", headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(body), signal:AbortSignal.timeout(30000)});
  if (r.status === 429) throw new Error("RATE_LIMITED");
  if (!r.ok) throw new Error("FETCH_FAILED");
  return await r.json();
@@ -64,6 +64,7 @@ Deno.serve(async req => {
     let parsed: URL; try { parsed = new URL(item.url); } catch { throw new Error("INVALID_SOURCE"); }
     if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error("INVALID_SOURCE");
    }
+   const extractStarted = Date.now();
    const extracted = await tavily("extract",{urls:valid.map((item:any) => item.url),format:"text"});
    const results = extracted.results ?? [];
    const documents = valid.map((item:any) => {
@@ -72,6 +73,7 @@ Deno.serve(async req => {
    }).filter((item:any) => item.text.trim());
    if (!documents.length) throw new Error("EMPTY_POLICY");
    source = documents.map((item:any) => `=== ${item.type === "privacy" ? "PRIVACY POLICY" : "TERMS OF SERVICE"} (${item.url}) ===\n${item.text}`).join("\n\n");
+   console.log("policy_extract_complete",JSON.stringify({elapsed_ms:Date.now()-extractStarted,document_count:documents.length,characters:source.length}));
    doc.urls = documents.map((item:any) => item.url);
    doc.url = doc.urls.join("\n");
    doc.source_type = "url";
@@ -99,11 +101,19 @@ Deno.serve(async req => {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("ANALYSIS_FAILED");
   const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash";
-  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
-   method:"POST",headers:{"x-goog-api-key":key,"Content-Type":"application/json"},
-   body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:JSON.stringify({application:app,policy_type:type,policy_text:source})}]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema}}),
-   signal:AbortSignal.timeout(120000)
-  });
+  const generationStarted = Date.now();
+  let response: Response;
+  try {
+   response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
+    method:"POST",headers:{"x-goog-api-key":key,"Content-Type":"application/json"},
+    body:JSON.stringify({systemInstruction:{parts:[{text:systemPrompt}]},contents:[{role:"user",parts:[{text:JSON.stringify({application:app,policy_type:type,policy_text:source})}]}],generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema,thinkingConfig:{thinkingLevel:"low"}}}),
+    signal:AbortSignal.timeout(60000)
+   });
+  } catch (e) {
+   console.error("policy_generation_failed",JSON.stringify({elapsed_ms:Date.now()-generationStarted,error_name:e instanceof Error ? e.name : "unknown"}));
+   throw new Error("ANALYSIS_FAILED");
+  }
+  console.log("policy_generation_response",JSON.stringify({elapsed_ms:Date.now()-generationStarted,status:response.status}));
   if (response.status === 429) throw new Error("RATE_LIMITED");
   if (!response.ok) throw new Error("ANALYSIS_FAILED");
   const payload = await response.json();

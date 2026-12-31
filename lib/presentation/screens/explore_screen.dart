@@ -97,7 +97,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ? l('Applications', 'التطبيقات')
               : l('Search results', 'نتائج البحث'),
         ),
-        Text(l('${results.length} applications', '${results.length} تطبيقات')),
+        Text(
+          m.loadingApplications
+              ? l('Loading applications…', 'جارٍ تحميل التطبيقات…')
+              : l('${m.applicationCount} applications', '${m.applicationCount} تطبيق'),
+        ),
         smallGap,
         if (results.isEmpty)
           StateMessage(

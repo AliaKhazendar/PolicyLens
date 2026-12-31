@@ -22,6 +22,7 @@ class LensViewModel extends ChangeNotifier {
   }) : _analysisService = service,
        _analysis = AnalysisSession(service),
        _usesDemoService = service is MockAnalysisService {
+    if (supabaseService == null) _applications.addAll(demoApplications);
     final user = supabaseService?.currentUser;
     if (user != null) {
       guest = false;
@@ -40,12 +41,17 @@ class LensViewModel extends ChangeNotifier {
   AnalysisStatus get status => _analysis.status;
   final _snapshots = <String, AnalysisReport>{};
   final savedDates = <String, DateTime>{};
+  final List<DemoApplication> _applications = [];
+  bool loadingApplications = false;
+  int get applicationCount => _applications.length;
   String? _openedSavedKey;
   Future<void> loadSaved() async {
     final service = supabaseService;
     if (service == null || guest) return;
     try {
       final rows = await service.savedReports();
+      _snapshots.clear();
+      savedDates.clear();
       for (final (report, date) in rows) {
         final key = '${report.application}:${report.policy.name}';
         _snapshots[key] = report;
@@ -75,7 +81,34 @@ class LensViewModel extends ChangeNotifier {
 
   Future<void> preloadStartupData() async {
     final service = _analysisService;
-    if (service is SupabaseAnalysisService) await service.preloadPolicies();
+    if (service is SupabaseAnalysisService) {
+      await Future.wait([service.preloadPolicies(), loadApplications()]);
+    }
+  }
+  Future<void> loadApplications() async {
+    final service = supabaseService;
+    if (service == null) return;
+    loadingApplications = true;
+    notifyListeners();
+    try {
+      final rows = await service.readApplications();
+      _applications
+        ..clear()
+        ..addAll(rows.map((row) => DemoApplication(
+          row['name_en'] as String,
+          row['category_en'] as String? ?? 'Other',
+          row['name_ar'] as String? ?? row['name_en'] as String,
+          row['category_ar'] as String? ?? 'أخرى',
+        )));
+      if (_applications.isNotEmpty && !_applications.any((app) => app.name == selected.name)) {
+        selected = _applications.first;
+      }
+    } catch (_) {
+      error = 'catalog';
+    } finally {
+      loadingApplications = false;
+      notifyListeners();
+    }
   }
   List<String> get saved => _snapshots.keys.toList(growable: false);
   bool get showNavigation => ![
@@ -162,7 +195,7 @@ class LensViewModel extends ChangeNotifier {
         'Finance and banking',
         arabic ? 'المالية والبنوك' : 'Finance and banking',
       ),
-      for (final app in demoApplications)
+      for (final app in _applications)
         if (seen.add(app.category)) (app.category, app.subtitle(arabic)),
     ];
   }
@@ -199,7 +232,7 @@ class LensViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<DemoApplication> get results => demoApplications.where((app) {
+  List<DemoApplication> get results => _applications.where((app) {
     final q = query.trim().toLowerCase();
     return (q.isEmpty ||
             app.name.toLowerCase().contains(q) ||
@@ -296,9 +329,12 @@ class LensViewModel extends ChangeNotifier {
     final current = report;
     final key = reportKey;
     try {
-      if (current.id != null && supabaseService != null) {
-        await supabaseService!.saveReport(current.id!);
+      if (current.id == null || supabaseService == null) {
+        error = 'save';
+        notifyListeners();
+        return;
       }
+      await supabaseService!.saveReport(current.id!);
       _snapshots[key] = current;
       savedDates[key] = DateTime.now();
     } catch (_) {

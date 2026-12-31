@@ -19,8 +19,12 @@ class MyAnalysesScreen extends StatelessWidget {
         ScreenHeader(
           title: l('My Analyses', 'تحليلاتي'),
           subtitle: l(
-            'Review reports saved in this demo session.',
-            'راجع التقارير المحفوظة في هذه الجلسة.',
+            m.guest
+                ? 'Sign in to save and review your analyses across devices.'
+                : 'Review analyses saved to your account.',
+            m.guest
+                ? 'سجّل الدخول لحفظ تحليلاتك ومراجعتها عبر أجهزتك.'
+                : 'راجع التحليلات المحفوظة في حسابك.',
           ),
         ),
         gap,
@@ -64,7 +68,7 @@ class MyAnalysesScreen extends StatelessWidget {
           ReportCard(
             name: key.split(':').first,
             kind: policyLabel(context, key.split(':').last),
-            date: l('Saved demo', 'نموذج محفوظ'),
+            date: m.savedDates[key]?.toLocal().toString().split('.').first ?? '',
             onTap: () => m.openSaved(key),
           ),
           smallGap,

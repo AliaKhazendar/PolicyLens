@@ -86,7 +86,13 @@ class SupabaseAnalysisService implements AnalysisService {
         'policy_text': policyText,
       },
     );
-    return decodeReport(Map<String, dynamic>.from(response.data as Map));
+    final report = decodeReport(Map<String, dynamic>.from(response.data as Map));
+    if (report.status == 'error') {
+      throw AnalysisFailureException(
+        report.issues.isEmpty ? 'Analysis could not be completed.' : report.issues.first.message.en,
+      );
+    }
+    return report;
   }
 
   static AnalysisReport decodeReport(Map<String, dynamic> envelope) {

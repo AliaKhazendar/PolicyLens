@@ -91,6 +91,13 @@ class AnalysisIssue {
   final LocalizedText message;
 }
 
+class AnalysisFailureException implements Exception {
+  const AnalysisFailureException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
 class SourceDocument {
   const SourceDocument({this.url, this.verified = false, this.version,
     this.publishedAt, this.retrievedAt});

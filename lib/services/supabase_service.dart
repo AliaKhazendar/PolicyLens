@@ -37,7 +37,11 @@ class SupabaseService {
   }
 
   Future<void> saveReport(String id) async {
-    await _client.from('saved_reports').insert({'analysis_id': id});
+    await _client.from('saved_reports').upsert(
+      {'analysis_id': id},
+      onConflict: 'analysis_id',
+      ignoreDuplicates: true,
+    );
   }
 
   Future<void> removeReport(String id) async {
@@ -51,12 +55,42 @@ class SupabaseService {
           'saved_at,analyses(*,applications(name_en),analysis_summary(*),report_sections(*),privacy_concerns(*),policy_evidence(*),decision_guidance(*),analysis_issues(*))',
         )
         .order('saved_at', ascending: false);
+    final analyses = <Map<String, dynamic>>[
+      for (final row in rows)
+        if (row['analyses'] is Map)
+          Map<String, dynamic>.from(row['analyses'] as Map)
+        else if (row['analyses'] is List &&
+            (row['analyses'] as List).isNotEmpty &&
+            (row['analyses'] as List).first is Map)
+          Map<String, dynamic>.from((row['analyses'] as List).first as Map),
+    ];
+    if (analyses.isNotEmpty) {
+      final ids = analyses.map((a) => a['id'] as String).toList();
+      final evidenceRows = await _client
+          .from('policy_evidence')
+          .select('*')
+          .inFilter('analysis_id', ids);
+      final evidenceByAnalysis = <String, List<dynamic>>{};
+      for (final item in evidenceRows) {
+        final evidence = Map<String, dynamic>.from(item);
+        (evidenceByAnalysis[evidence['analysis_id'] as String] ??= [])
+            .add(evidence);
+      }
+      for (final analysis in analyses) {
+        final embedded = analysis['policy_evidence'];
+        if (embedded is! List || embedded.isEmpty) {
+          analysis['policy_evidence'] =
+              evidenceByAnalysis[analysis['id'] as String] ?? const [];
+        }
+      }
+    }
+    var analysisIndex = 0;
     return [
       for (final row in rows)
         if (row['analyses'] != null)
           _decodeSaved(
             Map<String, dynamic>.from(row),
-            Map<String, dynamic>.from(row['analyses'] as Map),
+            analyses[analysisIndex++],
           ),
     ];
   }
@@ -65,16 +99,26 @@ class SupabaseService {
     Map<String, dynamic> row,
     Map<String, dynamic> a,
   ) {
+    Map<String, dynamic> object(dynamic value, String field) {
+      if (value is Map<String, dynamic>) return value;
+      if (value is Map) return Map<String, dynamic>.from(value);
+      if (value is List && value.isNotEmpty && value.first is Map) {
+        return Map<String, dynamic>.from(value.first as Map);
+      }
+      throw FormatException('Saved report is missing $field.');
+    }
+
     List<dynamic> ordered(String key) =>
-        (List<dynamic>.from(a[key] as List))..sort(
+        (a[key] is List ? List<dynamic>.from(a[key] as List) : <dynamic>[])..sort(
           (x, y) => ((x['position'] ?? x['concern_position']) as int).compareTo(
             (y['position'] ?? y['concern_position']) as int,
           ),
         );
     final guidance = a['decision_guidance'];
+    final application = object(a['applications'], 'application');
     final report = SupabaseAnalysisService.decodeReport({
       'id': a['id'],
-      'application': a['applications']['name_en'],
+      'application': application['name_en'],
       'policy_type': a['policy_type'],
       'source_document': {
         'source_type': a['source_type'],

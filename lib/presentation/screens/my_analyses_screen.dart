@@ -8,9 +8,7 @@ class MyAnalysesScreen extends StatelessWidget {
     String l(String en, String ar) => context.l(en, ar);
     final filtered = m.saved
         .where(
-          (key) =>
-              key.toLowerCase().contains(m.historyQuery.toLowerCase()) &&
-              (m.historyFilter.isEmpty || key.endsWith(m.historyFilter)),
+          (key) => key.toLowerCase().contains(m.historyQuery.toLowerCase()),
         )
         .toList();
     return LensPage(
@@ -33,23 +31,6 @@ class MyAnalysesScreen extends StatelessWidget {
           icon: Icons.search,
           onChanged: m.updateHistory,
         ),
-        gap,
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final item in [
-              ('', l('All reports', 'كل التقارير')),
-              ('privacy', policyLabel(context, 'privacy')),
-              ('terms', policyLabel(context, 'terms')),
-              ('both', policyLabel(context, 'both')),
-            ])
-              CategoryChip(
-                label: item.$2,
-                selected: m.historyFilter == item.$1,
-                onTap: () => m.filterHistory(item.$1),
-              ),
-          ],
-        ),
         largeGap,
         if (m.loadingSaved)
           const Center(child: Padding(
@@ -57,7 +38,11 @@ class MyAnalysesScreen extends StatelessWidget {
             child: CircularProgressIndicator(),
           )),
         if (!m.loadingSaved && m.error == 'history')
-          Text(l('Could not load saved analyses. Check your connection and try again.', 'تعذر تحميل التحليلات المحفوظة. تحقق من الاتصال وحاول مجددًا.')),
+          Text(
+            m.historyError == null
+                ? l('Could not load saved analyses. Check your connection and try again.', 'تعذر تحميل التحليلات المحفوظة. تحقق من الاتصال وحاول مجددًا.')
+                : l('Could not load saved analyses: ${m.historyError}', 'تعذر تحميل التحليلات المحفوظة: ${m.historyError}'),
+          ),
         if (!m.loadingSaved && filtered.isEmpty)
           StateMessage(
             icon: Icons.bookmark_border,

@@ -61,10 +61,14 @@ Deno.serve(async req => {
   let target = requested === "automatic" ? "" : String(b.source_url ?? "");
   if (requested === "automatic") {
     const columns = type === "both" ? ["privacy_policy_url","terms_url"] : [type === "privacy" ? "privacy_policy_url" : "terms_url"];
-    const {data: catalogRow, error: catalogError} = await client.from("applications").select(columns.join(",")).ilike("name_en", app).maybeSingle();
+    const {data: catalogRow, error: catalogError} = await client.from("applications").select([...columns,"app_store_url","google_play_url"].join(",")).ilike("name_en", app).maybeSingle();
     if (catalogError) throw new Error("FETCH_FAILED");
     const links = columns.map((column:string) => ({type:column === "privacy_policy_url" ? "privacy" : "terms", url:catalogRow?.[column]})).filter((x:any) => typeof x.url === "string" && x.url.trim());
     if (links.length) { requested = "combined"; b.source_urls = links; }
+    else if (catalogRow?.app_store_url || catalogRow?.google_play_url) {
+      requested = "store";
+      target = String(catalogRow.app_store_url || catalogRow.google_play_url);
+    }
     else if (String(b.policy_text ?? "").trim()) { requested = "text"; doc.source_type = "text"; source = String(b.policy_text); }
     else throw new Error("POLICY_NOT_FOUND");
   }
@@ -80,12 +84,36 @@ Deno.serve(async req => {
     if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error("INVALID_SOURCE");
    }
    const extractStarted = Date.now();
-   const extracted = await tavily("extract",{urls:valid.map((item:any) => item.url),format:"text"});
-   const results = extracted.results ?? [];
-   const documents = valid.map((item:any) => {
-    const result = results.find((r:any) => r.url === item.url) ?? results[valid.indexOf(item)];
-    return {type:item.type,url:item.url,text:result?.raw_content ?? ""};
-   }).filter((item:any) => item.text.trim());
+   let documents: any[] = [];
+   try {
+    const extracted = await tavily("extract",{urls:valid.map((item:any) => item.url),format:"text"});
+    const results = extracted.results ?? [];
+    documents = valid.map((item:any) => {
+     const result = results.find((r:any) => r.url === item.url) ?? results[valid.indexOf(item)];
+     return {type:item.type,url:item.url,text:result?.raw_content ?? ""};
+    }).filter((item:any) => item.text.trim());
+   } catch (e) {
+    console.log("policy_links_extract_failed",JSON.stringify({application:app,error_name:e instanceof Error ? e.name : "unknown"}));
+   }
+   {
+    const {data: catalogRow} = await client.from("applications").select("app_store_url,google_play_url").ilike("name_en",app).maybeSingle();
+    const storeUrl = catalogRow?.app_store_url || catalogRow?.google_play_url;
+    if (storeUrl) {
+     const wantedTypes = type === "both" ? ["privacy","terms"] : [type];
+     for (const missingType of wantedTypes.filter((kind:string) => !documents.some((item:any) => item.type === kind))) {
+      const policyTerm = missingType === "terms" ? "terms of service" : "privacy policy";
+      const found = await tavily("search",{query:app+" official "+policyTerm+" app listing "+storeUrl,max_results:8});
+      const candidate = (found.results ?? []).find((r:any) => {
+       try {const x=new URL(r.url); return x.protocol==="https:" && !["apps.apple.com","play.google.com"].includes(x.hostname) && (String(r.title).toLowerCase().includes(app.toLowerCase()) || /privacy|terms|policy|legal/i.test(x.pathname));} catch {return false;}
+      });
+      if (candidate) {
+       const fallback = await tavily("extract",{urls:[candidate.url],format:"text"});
+       const text = fallback.results?.[0]?.raw_content ?? "";
+       if (text.trim()) documents.push({type:missingType,url:candidate.url,text});
+      }
+     }
+    }
+   }
    if (!documents.length) throw new Error("EMPTY_POLICY");
    source = documents.map((item:any) => `=== ${item.type === "privacy" ? "PRIVACY POLICY" : "TERMS OF SERVICE"} (${item.url}) ===\n${item.text}`).join("\n\n");
    console.log("policy_extract_complete",JSON.stringify({elapsed_ms:Date.now()-extractStarted,document_count:documents.length,characters:source.length}));
@@ -98,17 +126,30 @@ Deno.serve(async req => {
    if (!["https:"].includes(u.protocol) || u.username || u.password) throw new Error("INVALID_SOURCE");
    if (requested === "store") {
     if (!["apps.apple.com","play.google.com"].includes(u.hostname)) throw new Error("INVALID_SOURCE");
-    const found = await tavily("search",{query:app+" official "+(type === "privacy" ? "privacy policy" : "terms of service"),max_results:5});
-    const candidate = (found.results ?? []).find((r:any) => {
-     try {const x=new URL(r.url); return x.protocol==="https:" && !["apps.apple.com","play.google.com"].includes(x.hostname) && String(r.title).toLowerCase().includes(app.toLowerCase());} catch {return false;}
-    });
-    if (!candidate) throw new Error("POLICY_NOT_FOUND");
-    target = candidate.url;
+    const requestedTypes = type === "both" ? ["privacy","terms"] : [type];
+    const documents: any[] = [];
+    for (const requestedType of requestedTypes) {
+     const policyTerm = requestedType === "terms" ? "terms of service" : "privacy policy";
+     const found = await tavily("search",{query:app+" official "+policyTerm+" app listing "+target,max_results:8});
+     const candidate = (found.results ?? []).find((r:any) => {
+      try {const x=new URL(r.url); return x.protocol==="https:" && !["apps.apple.com","play.google.com"].includes(x.hostname) && (String(r.title).toLowerCase().includes(app.toLowerCase()) || /privacy|terms|policy|legal/i.test(x.pathname));} catch {return false;}
+     });
+     if (!candidate) continue;
+     const extracted = await tavily("extract",{urls:[candidate.url],format:"text"});
+     const text = extracted.results?.[0]?.raw_content ?? "";
+     if (text.trim()) documents.push({type:requestedType,url:candidate.url,text});
+    }
+    if (!documents.length) throw new Error("POLICY_NOT_FOUND");
+    source = documents.map((item:any) => `=== ${item.type === "privacy" ? "PRIVACY POLICY" : "TERMS OF SERVICE"} (${item.url}) ===\n${item.text}`).join("\n\n");
+    doc.urls = documents.map((item:any) => item.url);
+    doc.url = doc.urls.join("\n");
+    doc.source_type = "url";
+   } else {
+    const extracted = await tavily("extract",{urls:[target],format:"text"});
+    source = extracted.results?.[0]?.raw_content ?? "";
+    doc.url = target;
+    doc.source_type = "url";
    }
-   const extracted = await tavily("extract",{urls:[target],format:"text"});
-   source = extracted.results?.[0]?.raw_content ?? "";
-   doc.url = target;
-   doc.source_type = "url";
   }
   doc.retrieved_at = new Date().toISOString();
   if (!source.trim()) throw new Error("EMPTY_POLICY");

@@ -52,6 +52,7 @@ class LensViewModel extends ChangeNotifier {
     if (service == null || guest || loadingSaved) return;
     loadingSaved = true;
     error = null;
+    historyError = null;
     notifyListeners();
     try {
       final rows = await service.savedReports();
@@ -62,9 +63,11 @@ class LensViewModel extends ChangeNotifier {
         _snapshots[key] = report;
         savedDates[key] = date;
       }
+      error = null;
       notifyListeners();
-    } catch (_) {
+    } catch (failure) {
       error = 'history';
+      historyError = failure.toString();
     } finally {
       loadingSaved = false;
       notifyListeners();
@@ -82,15 +85,20 @@ class LensViewModel extends ChangeNotifier {
       historyFilter = '';
   String policy = 'privacy', source = 'automatic', input = '', name = 'Samira';
   String? error;
+  String? historyError;
+  String? analysisError;
   DemoApplication selected = demoApplications.first;
   int tab = 0, concern = 0;
   final List<(String, int)> _stack = [];
 
   Future<void> preloadStartupData() async {
     final service = _analysisService;
+    final tasks = <Future<void>>[];
     if (service is SupabaseAnalysisService) {
-      await Future.wait([service.preloadPolicies(), loadApplications()]);
+      tasks.addAll([service.preloadPolicies(), loadApplications()]);
     }
+    if (!guest && supabaseService != null) tasks.add(loadSaved());
+    await Future.wait(tasks);
   }
   Future<void> loadApplications() async {
     final service = supabaseService;
@@ -181,6 +189,7 @@ class LensViewModel extends ChangeNotifier {
     page = 'home';
     _stack.clear();
     notifyListeners();
+    if (!asGuest) loadSaved();
   }
 
   void selectApp(DemoApplication app) {
@@ -263,6 +272,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void preview() {
+    analysisError = null;
     final request = AnalysisRequest(
       application: selected.name,
       policy: PolicyType.values.byName(policy),
@@ -291,6 +301,9 @@ class LensViewModel extends ChangeNotifier {
         error = 'text';
       } else {
         error = 'analysis';
+        analysisError = failure is AnalysisFailureException
+            ? failure.message
+            : null;
       }
       notifyListeners();
     });
@@ -348,6 +361,7 @@ class LensViewModel extends ChangeNotifier {
       await supabaseService!.saveReport(current.id!);
       _snapshots[key] = current;
       savedDates[key] = DateTime.now();
+      error = null;
     } catch (_) {
       error = 'save';
     } finally {

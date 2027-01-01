@@ -74,13 +74,15 @@ class PolicySourceScreen extends StatelessWidget {
         largeGap,
         if (m.error == 'analysis')
           Text(
-            l(
+            m.analysisError ?? l(
               'Analysis failed. Check the connection and try again.',
               'تعذر التحليل. تحقق من الاتصال وحاول مجدداً.',
             ),
           ),
         PrimaryButton(
-          label: l('Analyze both documents', 'حلّل الوثيقتين معاً'),
+          label: m.policy == 'both'
+              ? l('Analyze both documents', 'حلّل الوثيقتين معاً')
+              : l('Analyze policy', 'حلّل السياسة'),
           onPressed: m.preview,
         ),
       ],

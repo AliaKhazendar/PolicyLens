@@ -10,6 +10,12 @@ class _TestSupabaseService extends Fake implements SupabaseService {
   User? currentUser;
 
   @override
+  Stream<AuthChangeEvent> get authChanges => const Stream.empty();
+
+  @override
+  DateTime? get sessionExpiry => null;
+
+  @override
   Future<void> signOut() async => currentUser = null;
 
   @override

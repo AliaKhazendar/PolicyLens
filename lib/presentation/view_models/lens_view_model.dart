@@ -1,3 +1,8 @@
+import 'dart:async';
+
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthChangeEvent, AuthException, PostgrestException, User;
+
 import '../../analysis/analysis_service.dart';
 import '../../analysis/analysis_session.dart';
 import '../../analysis/mock_analysis_service.dart';
@@ -23,15 +28,108 @@ class LensViewModel extends ChangeNotifier {
        _analysis = AnalysisSession(service),
        _usesDemoService = service is MockAnalysisService {
     if (supabaseService == null) _applications.addAll(demoApplications);
-    final user = supabaseService?.currentUser;
-    if (user != null) {
-      guest = false;
-      page = 'home';
-      name =
-          (user.userMetadata?['full_name'] as String?) ??
-          user.email?.split('@').first ??
-          'User';
+    if (supabaseService != null) {
+      _syncAccount(startup: true);
+      _authSubscription = supabaseService!.authChanges.listen(
+        (event) => _syncAccount(signedOut: event == AuthChangeEvent.signedOut),
+        // Stream errors can belong to an earlier refresh. Trust current SDK state.
+        onError: (Object error) => _syncAccount(),
+      );
     }
+  }
+
+  StreamSubscription<AuthChangeEvent>? _authSubscription;
+  Timer? _expiryTimer;
+  String? _owner;
+  int _epoch = 0;
+  int get accountEpoch => _epoch;
+  bool _disposed = false;
+  bool signingOut = false;
+
+  User? get _activeUser {
+    final expiry = supabaseService?.sessionExpiry;
+    if (expiry != null && !expiry.isAfter(DateTime.now())) return null;
+    return supabaseService?.currentUser;
+  }
+
+  void _clearAccount() {
+    _epoch++;
+    _expiryTimer?.cancel();
+    _analysis.clear();
+    final service = _analysisService;
+    if (service is SupabaseAnalysisService) service.invalidatePendingLookups();
+    _snapshots.clear();
+    savedDates.clear();
+    _stack.clear();
+    _openedSavedKey = null;
+    _analysisFailure = null;
+    historyError = error = null;
+    loadingSaved = savingReport = signingOut = false;
+    input = query = historyQuery = historyFilter = category = name = '';
+    policy = 'privacy';
+    source = 'automatic';
+    selected = _applications.firstOrNull ?? demoApplications.first;
+    concern = tab = 0;
+    _guestAccess = false;
+    _owner = null;
+    guest = true;
+    page = 'welcome';
+  }
+
+  void _syncAccount({bool startup = false, bool signedOut = false}) {
+    if (_disposed) return;
+    final user = _activeUser;
+    final changed = user?.id != _owner || (signedOut && _owner != null);
+    if (changed ||
+        (startup && user == null && supabaseService?.currentUser != null)) {
+      _clearAccount();
+      if (user != null) {
+        _owner = user.id;
+        guest = false;
+        page = 'home';
+        name = (user.userMetadata?['full_name'] as String?) ??
+            user.email?.split('@').first ?? 'User';
+      }
+    }
+    _expiryTimer?.cancel();
+    final expiry = supabaseService?.sessionExpiry;
+    if (user != null && expiry != null) {
+      _expiryTimer = Timer(expiry.difference(DateTime.now()), () => _syncAccount());
+    }
+    if (changed && !startup) {
+      notifyListeners();
+      if (user != null) unawaited(loadSaved());
+    }
+  }
+
+  // Check the SDK as well as the epoch in case its stream event is still queued.
+  bool _current(int epoch) {
+    if (_disposed || epoch != _epoch || signingOut) return false;
+    if (_activeUser?.id != _owner) {
+      _syncAccount();
+      return false;
+    }
+    return true;
+  }
+
+  bool _sessionRejected(Object? failure) {
+    if (_owner == null) return false;
+    if ((failure is AnalysisFailureException && failure.unauthorized) ||
+        (failure is AuthException && failure.statusCode == '401') ||
+        (failure is PostgrestException &&
+            const {'PGRST301', 'PGRST303'}.contains(failure.code))) {
+      unawaited(logout());
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _authSubscription?.cancel();
+    _clearAccount();
+    super.dispose();
   }
   final SupabaseService? supabaseService;
   final AnalysisService _analysisService;
@@ -49,28 +147,33 @@ class LensViewModel extends ChangeNotifier {
   String? _openedSavedKey;
   Future<void> loadSaved() async {
     final service = supabaseService;
-    if (service == null || guest || loadingSaved) return;
+    final epoch = _epoch;
+    if (service == null || guest || loadingSaved || !_current(epoch)) return;
     loadingSaved = true;
     error = null;
     historyError = null;
     notifyListeners();
     try {
       final rows = await service.savedReports();
+      if (!_current(epoch)) return;
       _snapshots.clear();
       savedDates.clear();
       for (final (report, date) in rows) {
-        final key = '${report.application}:${report.policy.name}';
+        final key = report.id!;
         _snapshots[key] = report;
         savedDates[key] = date;
       }
       error = null;
       notifyListeners();
     } catch (failure) {
+      if (!_current(epoch) || _sessionRejected(failure)) return;
       error = 'history';
       historyError = failure.toString();
     } finally {
-      loadingSaved = false;
-      notifyListeners();
+      if (_current(epoch)) {
+        loadingSaved = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -83,10 +186,13 @@ class LensViewModel extends ChangeNotifier {
       historyQuery = '',
       category = '',
       historyFilter = '';
-  String policy = 'privacy', source = 'automatic', input = '', name = 'Samira';
+  String policy = 'privacy', source = 'automatic', input = '', name = '';
   String? error;
   String? historyError;
-  String? analysisError;
+  AnalysisFailureException? _analysisFailure;
+  String? get analysisError => arabic
+      ? _analysisFailure?.messageAr ?? _analysisFailure?.message
+      : _analysisFailure?.message;
   DemoApplication selected = demoApplications.first;
   int tab = 0, concern = 0;
   final List<(String, int)> _stack = [];
@@ -107,6 +213,7 @@ class LensViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       final rows = await service.readApplications();
+      if (_disposed) return;
       _applications
         ..clear()
         ..addAll(rows.map((row) => DemoApplication(
@@ -122,10 +229,11 @@ class LensViewModel extends ChangeNotifier {
       error = 'catalog';
     } finally {
       loadingApplications = false;
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     }
   }
   List<String> get saved => _snapshots.keys.toList(growable: false);
+  AnalysisReport savedReport(String id) => _snapshots[id]!;
   bool get showNavigation => ![
     'splash',
     'onboarding',
@@ -137,6 +245,7 @@ class LensViewModel extends ChangeNotifier {
     'guestPrompt',
   ].contains(page);
   void go(String next, {bool replace = false}) {
+    if (signingOut) return;
     if (!replace && page != next) _stack.add((page, tab));
     page = next;
     error = null;
@@ -144,6 +253,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void back() {
+    if (!_current(_epoch)) return;
     if (_stack.isNotEmpty) {
       final (previousPage, previousTab) = _stack.removeLast();
       page = previousPage;
@@ -160,6 +270,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void selectTab(int index) {
+    if (!_current(_epoch)) return;
     if (index == 2 && !guest) loadSaved();
     if (index == 2 && guest) {
       go('guestPrompt');
@@ -183,6 +294,11 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void enter(bool asGuest) {
+    if (supabaseService != null && (!asGuest || _activeUser != null)) {
+      _syncAccount();
+      return;
+    }
+    _clearAccount();
     _guestAccess = asGuest;
     guest = asGuest;
     tab = 0;
@@ -272,7 +388,9 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void preview() {
-    analysisError = null;
+    final epoch = _epoch;
+    if (!_current(epoch)) return;
+    _analysisFailure = null;
     final request = AnalysisRequest(
       application: selected.name,
       policy: PolicyType.values.byName(policy),
@@ -291,9 +409,11 @@ class LensViewModel extends ChangeNotifier {
     }
     go('loading');
     _analysis.start(request).then((_) {
-      if (page == 'loading') advance();
+      if (_current(epoch) && page == 'loading') advance();
     }).onError((failure, stack) {
-      if (page != 'loading') return;
+      if (!_current(epoch) || _sessionRejected(failure) || page != 'loading') {
+        return;
+      }
       page = 'source';
       if (failure is MissingPolicyTextException) {
         source = 'text';
@@ -301,8 +421,8 @@ class LensViewModel extends ChangeNotifier {
         error = 'text';
       } else {
         error = 'analysis';
-        analysisError = failure is AnalysisFailureException
-            ? failure.message
+        _analysisFailure = failure is AnalysisFailureException
+            ? failure
             : null;
       }
       notifyListeners();
@@ -310,7 +430,7 @@ class LensViewModel extends ChangeNotifier {
   }
 
   void advance() {
-    if (page != 'loading') return;
+    if (page != 'loading' || !_current(_epoch)) return;
     switch (_analysis.advance()) {
       case AnalysisStatus.complete:
         go('report', replace: true);
@@ -338,9 +458,10 @@ class LensViewModel extends ChangeNotifier {
     go('report');
   }
 
-  String get reportKey => '${selected.name}:$policy';
-  bool get isSaved => _snapshots.containsKey(reportKey);
+  bool get isSaved => _snapshots.containsKey(report.id);
   Future<void> save() async {
+    final epoch = _epoch;
+    if (!_current(epoch)) return;
     if (guest) {
       go('guestPrompt');
       return;
@@ -348,29 +469,34 @@ class LensViewModel extends ChangeNotifier {
     if (isSaved) return;
     if (savingReport) return;
     final current = report;
-    final key = reportKey;
+    final key = current.id;
     savingReport = true;
     error = null;
     notifyListeners();
     try {
-      if (current.id == null || supabaseService == null) {
+      if (key == null || supabaseService == null) {
         error = 'save';
         notifyListeners();
         return;
       }
-      await supabaseService!.saveReport(current.id!);
+      await supabaseService!.saveReport(key);
+      if (!_current(epoch)) return;
       _snapshots[key] = current;
       savedDates[key] = DateTime.now();
       error = null;
-    } catch (_) {
+    } catch (failure) {
+      if (!_current(epoch) || _sessionRejected(failure)) return;
       error = 'save';
     } finally {
-      savingReport = false;
-      notifyListeners();
+      if (_current(epoch)) {
+        savingReport = false;
+        notifyListeners();
+      }
     }
   }
 
   void openSaved(String key) {
+    if (guest || !_current(_epoch)) return;
     _openedSavedKey = key;
     final snapshot = _snapshots[key];
     if (snapshot == null) return;
@@ -390,17 +516,21 @@ class LensViewModel extends ChangeNotifier {
   }
 
   Future<void> removeSaved() async {
-    final key = _openedSavedKey ?? reportKey;
+    final epoch = _epoch;
+    if (guest || !_current(epoch)) return;
+    final key = _openedSavedKey ?? report.id;
     final id = _snapshots[key]?.id;
     try {
       if (id != null && supabaseService != null) {
         await supabaseService!.removeReport(id);
+        if (!_current(epoch)) return;
       }
       _snapshots.remove(key);
       savedDates.remove(key);
       _openedSavedKey = null;
       back();
-    } catch (_) {
+    } catch (failure) {
+      if (!_current(epoch) || _sessionRejected(failure)) return;
       error = 'save';
       notifyListeners();
     }
@@ -422,16 +552,37 @@ class LensViewModel extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    if (signingOut || _disposed) return;
     final service = supabaseService;
-    if (service != null) await service.signOut();
-    _guestAccess = false;
-    guest = true;
-    page = 'welcome';
-    tab = 0;
-    _snapshots.clear();
-    savedDates.clear();
-    _stack.clear();
+    final owner = _owner;
+    final accountName = name;
+    if (service == null || owner == null || _activeUser?.id != owner) {
+      _clearAccount();
+      if (service != null) _syncAccount();
+      notifyListeners();
+      return;
+    }
+    _clearAccount();
+    final epoch = _epoch;
+    _owner = owner;
+    guest = false;
+    signingOut = true;
+    page = 'profile';
+    tab = 3;
     notifyListeners();
+    try {
+      await service.signOut();
+    } catch (_) {
+      // Supabase may have cleared its local session before a remote error.
+    }
+    if (_disposed || epoch != _epoch) return;
+    signingOut = false;
+    _syncAccount();
+    if (_owner == owner) {
+      name = accountName;
+      error = 'logout';
+      notifyListeners();
+    }
   }
 
   void invalid() {

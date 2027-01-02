@@ -53,8 +53,13 @@ class ProfileScreen extends StatelessWidget {
             title: l('Subscription & Credits', 'الاشتراك والأرصدة'),
             onTap: () => m.go('credits'),
           ),
+          if (m.error == 'logout')
+            Text(l(
+              'Sign-out failed. You are still signed in. Please try again.',
+              'تعذر تسجيل الخروج. ما زلت مسجّل الدخول. حاول مجددًا.',
+            )),
           TextButton(
-            onPressed: m.logout,
+            onPressed: m.signingOut ? null : m.logout,
             child: Text(l('Log out', 'تسجيل الخروج')),
           ),
         ] else ...[

@@ -9,7 +9,14 @@ class AnalysisSession {
   AnalysisReport? _result;
   AnalysisStatus status = AnalysisStatus.preparing;
 
-  AnalysisReport get report => _result!;
+  AnalysisReport get report =>
+      _result ?? (throw StateError('No active analysis report'));
+
+  void clear() {
+    _generation++;
+    _result = null;
+    status = AnalysisStatus.preparing;
+  }
 
   Future<void> start(AnalysisRequest request) async {
     final generation = ++_generation;

@@ -51,10 +51,9 @@ class _LoginScreenState extends State<LoginScreen> {
       if (response.user == null || response.session == null) {
         setState(() => formError = 'Login did not complete. Please try again.');
       } else {
-        model.name = (response.user!.userMetadata?['full_name'] as String?) ??
-            response.user!.email?.split('@').first ??
-            'User';
-        model.enter(false);
+        if (model.supabaseService?.currentUser?.id == response.user!.id) {
+          model.enter(false);
+        }
       }
     } on AuthException catch (e) {
       if (mounted) setState(() => formError = e.message);

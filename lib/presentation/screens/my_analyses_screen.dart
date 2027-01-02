@@ -8,7 +8,12 @@ class MyAnalysesScreen extends StatelessWidget {
     String l(String en, String ar) => context.l(en, ar);
     final filtered = m.saved
         .where(
-          (key) => key.toLowerCase().contains(m.historyQuery.toLowerCase()),
+          (key) {
+            final report = m.savedReport(key);
+            return '${report.application}:${report.policy.name}'
+                .toLowerCase()
+                .contains(m.historyQuery.toLowerCase());
+          },
         )
         .toList();
     return LensPage(
@@ -62,8 +67,8 @@ class MyAnalysesScreen extends StatelessWidget {
           ),
         for (final key in filtered) ...[
           ReportCard(
-            name: key.split(':').first,
-            kind: policyLabel(context, key.split(':').last),
+            name: m.savedReport(key).application,
+            kind: policyLabel(context, m.savedReport(key).policy.name),
             date: m.savedDates[key]?.toLocal().toString().split('.').first ?? '',
             onTap: () => m.openSaved(key),
           ),

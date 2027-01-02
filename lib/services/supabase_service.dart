@@ -11,6 +11,16 @@ class SupabaseService {
 
   User? get currentUser => _client.auth.currentUser;
 
+  Stream<AuthChangeEvent> get authChanges =>
+      _client.auth.onAuthStateChange.map((state) => state.event);
+
+  DateTime? get sessionExpiry {
+    final seconds = _client.auth.currentSession?.expiresAt;
+    return seconds == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
+  }
+
   Future<AuthResponse> signInWithPassword({
     required String email,
     required String password,
@@ -115,10 +125,11 @@ class SupabaseService {
           ),
         );
     final guidance = a['decision_guidance'];
-    final application = object(a['applications'], 'application');
+    final application = a['custom_application_name'] ??
+        object(a['applications'], 'application')['name_en'];
     final report = SupabaseAnalysisService.decodeReport({
       'id': a['id'],
-      'application': application['name_en'],
+      'application': application,
       'policy_type': a['policy_type'],
       'source_document': {
         'source_type': a['source_type'],

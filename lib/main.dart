@@ -143,7 +143,7 @@ class LensShell extends StatelessWidget {
         if (!didPop) m.back();
       },
       child: Scaffold(
-        body: KeyedSubtree(key: ValueKey(m.page), child: screen),
+        body: KeyedSubtree(key: ValueKey((m.accountEpoch, m.page)), child: screen),
         bottomNavigationBar: m.showNavigation
             ? PolicyLensBottomNavigation(index: m.tab, onSelected: m.selectTab)
             : null,

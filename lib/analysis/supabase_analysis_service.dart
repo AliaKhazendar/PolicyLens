@@ -10,28 +10,40 @@ class MissingPolicyTextException implements Exception {
 class SupabaseAnalysisService implements AnalysisService {
   SupabaseAnalysisService(this.client);
   final SupabaseClient client;
+  int _lookupEpoch = 0;
 
-  final Map<String, Map<String, String>> _policyLinks = {};
+  // A catalog lookup can outlive sign-out, even if the same user signs back in.
+  void invalidatePendingLookups() => _lookupEpoch++;
+
+  static const _columns =
+      'name_en,privacy_policy_url,terms_url,app_store_url,google_play_url';
+  final _policyLinks = <String, ({Map<String, String> urls, bool hasStore})>{};
+
+  ({Map<String, String> urls, bool hasStore}) _links(Map<String, dynamic>? row) {
+    String link(String key) => (row?[key] as String?)?.trim() ?? '';
+    final privacy = link('privacy_policy_url');
+    final terms = link('terms_url');
+    return (
+      urls: {
+        if (privacy.isNotEmpty) 'privacy': privacy,
+        if (terms.isNotEmpty) 'terms': terms,
+      },
+      hasStore: link('app_store_url').isNotEmpty ||
+          link('google_play_url').isNotEmpty,
+    );
+  }
+
   bool _catalogLoaded = false;
   Future<void>? _preloadTask;
 
   Future<void> preloadPolicies() => _preloadTask ??= _loadPolicyLinks();
 
   Future<void> _loadPolicyLinks() async {
-    final rows = await client
-        .from('applications')
-        .select('name_en,privacy_policy_url,terms_url');
+    final rows = await client.from('applications').select(_columns);
     for (final row in rows) {
       final name = (row['name_en'] as String?)?.trim().toLowerCase();
       if (name == null || name.isEmpty) continue;
-      final links = <String, String>{};
-      for (final key in ['privacy_policy_url', 'terms_url']) {
-        final value = row[key];
-        if (value is String && value.trim().isNotEmpty) {
-          links[key == 'privacy_policy_url' ? 'privacy' : 'terms'] = value.trim();
-        }
-      }
-      _policyLinks[name] = links;
+      _policyLinks[name] = _links(row);
     }
     _catalogLoaded = true;
   }
@@ -39,6 +51,13 @@ class SupabaseAnalysisService implements AnalysisService {
   @override
   Future<AnalysisReport> analyze(AnalysisRequest request) async {
     if (request.source == PolicySource.automatic) {
+      final owner = client.auth.currentUser?.id;
+      final epoch = _lookupEpoch;
+      void checkAccount() {
+        if (_lookupEpoch != epoch || client.auth.currentUser?.id != owner) {
+          throw StateError('Account changed');
+        }
+      }
       if (!_catalogLoaded && _preloadTask != null) {
         try {
           await _preloadTask;
@@ -46,22 +65,22 @@ class SupabaseAnalysisService implements AnalysisService {
           // Fall through to the direct lookup below.
         }
       }
-      var urls = _policyLinks[request.application.toLowerCase()];
-      if (urls == null) {
-        final row = await client.from('applications').select('privacy_policy_url,terms_url')
-            .ilike('name_en', request.application).maybeSingle();
-        final privacyUrl = row?['privacy_policy_url'];
-        final termsUrl = row?['terms_url'];
-        urls = {
-          if (privacyUrl is String && privacyUrl.trim().isNotEmpty)
-            'privacy': privacyUrl.trim(),
-          if (termsUrl is String && termsUrl.trim().isNotEmpty)
-            'terms': termsUrl.trim(),
-        };
+      checkAccount();
+      var links = _policyLinks[request.application.toLowerCase()];
+      if (links == null) {
+        final row = await client
+            .from('applications')
+            .select(_columns)
+            .ilike('name_en', request.application)
+            .maybeSingle();
+        checkAccount();
+        links = _links(row);
       }
-      urls ??= const {};
-      if (urls.isNotEmpty) {
-        return _invoke(request, source: 'combined', sourceUrls: urls);
+      if (links.urls.isNotEmpty) {
+        return _invoke(request, source: 'combined', sourceUrls: links.urls);
+      }
+      if (links.hasStore) {
+        return _invoke(request, source: 'automatic');
       }
       if (request.input.trim().isEmpty) {
         throw const MissingPolicyTextException();
@@ -75,24 +94,46 @@ class SupabaseAnalysisService implements AnalysisService {
   }
 
   Future<AnalysisReport> _invoke(AnalysisRequest request, {required String source, String? sourceUrl, Map<String, String>? sourceUrls, String? policyText}) async {
-    final response = await client.functions.invoke(
-      'analyze-policy',
-      body: {
-        'application': request.application,
-        'policy_type': request.policy.name,
-        'source_type': source,
-        'source_url': sourceUrl,
-        'source_urls': sourceUrls,
-        'policy_text': policyText,
-      },
-    );
-    final report = decodeReport(Map<String, dynamic>.from(response.data as Map));
-    if (report.status == 'error') {
-      throw AnalysisFailureException(
-        report.issues.isEmpty ? 'Analysis could not be completed.' : report.issues.first.message.en,
+    try {
+      final response = await client.functions.invoke(
+        'analyze-policy',
+        body: {
+          'application': request.application,
+          'policy_type': request.policy.name,
+          'source_type': source,
+          'source_url': sourceUrl,
+          'source_urls': sourceUrls,
+          'policy_text': policyText,
+        },
       );
+      return decodeReport(Map<String, dynamic>.from(response.data as Map));
+    } on FunctionException catch (error) {
+      final details = error.details;
+      final analysis = details is Map ? details['analysis'] : null;
+      final issues = analysis is Map ? analysis['issues'] : null;
+      final issue = issues is List && issues.isNotEmpty ? issues.first : null;
+      if (issue is Map &&
+          issue['message_en'] is String &&
+          issue['message_ar'] is String) {
+        throw AnalysisFailureException(
+          issue['message_en'], issue['message_ar'], error.status == 401,
+        );
+      }
+      if (error.status == 401) {
+        throw const AnalysisFailureException(
+          'Sign in to analyze a policy.',
+          'سجّل الدخول لتحليل السياسة.',
+          true,
+        );
+      }
+      if (error.status == 429) {
+        throw const AnalysisFailureException(
+          'Request limit reached. Try again later.',
+          'بلغت حد الطلبات. حاول لاحقًا.',
+        );
+      }
+      rethrow;
     }
-    return report;
   }
 
   static AnalysisReport decodeReport(Map<String, dynamic> envelope) {
@@ -116,10 +157,12 @@ class SupabaseAnalysisService implements AnalysisService {
       for (final i in rows('issues'))
         AnalysisIssue(i['code'] as String, pair(i, 'message')),
     ];
-    if (status == 'error')
-      throw FormatException(
+    if (status == 'error') {
+      throw AnalysisFailureException(
         issues.isEmpty ? 'Analysis failed' : issues.first.message.en,
+        issues.isEmpty ? 'تعذر التحليل.' : issues.first.message.ar,
       );
+    }
     if (status != 'success' && status != 'partial')
       throw const FormatException('Invalid status');
     final guidance = a['decision_guidance'];

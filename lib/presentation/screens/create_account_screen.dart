@@ -74,8 +74,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               'Account creation did not complete. Please try again.',
         );
       } else if (response.session != null) {
-        model.name = name;
-        model.enter(false);
+        if (model.supabaseService?.currentUser?.id == response.user!.id) {
+          model.enter(false);
+        }
       } else {
         setState(() => statusMessage = 'Account created successfully.');
       }

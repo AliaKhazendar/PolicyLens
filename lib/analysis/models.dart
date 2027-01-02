@@ -92,8 +92,10 @@ class AnalysisIssue {
 }
 
 class AnalysisFailureException implements Exception {
-  const AnalysisFailureException(this.message);
+  const AnalysisFailureException(this.message, [this.messageAr, this.unauthorized = false]);
   final String message;
+  final String? messageAr;
+  final bool unauthorized;
   @override
   String toString() => message;
 }
